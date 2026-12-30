@@ -206,7 +206,7 @@ button {
 }
 
 /* ───────────────────────────────────────────
-   Motion — one entrance on load, nothing loops
+   Motion — one entrance per section, nothing loops
    ─────────────────────────────────────────── */
 @keyframes fadeUp {
   from {
@@ -222,6 +222,28 @@ button {
 
 .animate-fade-up {
   animation: fadeUp 0.45s var(--ease) forwards;
+}
+
+/* Scroll reveal (ReactBits pattern) — [data-reveal] rises once
+   when it enters the viewport; delay stagger comes from JS. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  will-change: opacity, transform;
+}
+
+[data-reveal].reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 @media (max-width: 640px) {

@@ -4,7 +4,7 @@ import './About.css';
 const About = () => (
   <section id="about" className="about">
     <div className="about__inner">
-      <div className="about__content">
+      <div className="about__content" data-reveal>
         <p className="section-label">
           <span className="section-label__index" aria-hidden="true">01</span>
           About
@@ -56,7 +56,7 @@ const About = () => (
           </div>
         </div>
 
-        <div className="about__sidebar">
+        <div className="about__sidebar" data-reveal data-reveal-delay="100">
           <div className="about__card">
             <span className="about__card-kicker">How I work</span>
             <h3 className="about__card-title">What teams trust me with</h3>

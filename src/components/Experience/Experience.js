@@ -5,7 +5,7 @@ import './Experience.css';
 const Experience = () => (
   <section id="experience" className="experience">
     <div className="experience__inner">
-      <div className="experience__header">
+      <div className="experience__header" data-reveal>
         <p className="section-label">
           <span className="section-label__index" aria-hidden="true">02</span>
           Experience
@@ -18,10 +18,12 @@ const Experience = () => (
         </div>
 
         <div className="timeline">
-          {experiences.map((experience) => (
+          {experiences.map((experience, index) => (
             <article
               key={`${experience.company}-${experience.period}`}
               className="timeline__item"
+              data-reveal
+              data-reveal-delay={index * 60}
             >
               <div className="timeline__card">
                 <div className="timeline__card-top">

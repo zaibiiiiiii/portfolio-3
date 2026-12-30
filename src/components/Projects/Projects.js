@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import TechBadge from '../TechBadge/TechBadge';
+import useTilt from '../../hooks/useTilt';
 import { projects, webProjects } from '../../utils/data';
 import controlScreen01 from '../Assets/novus-control-screen-01.webp';
 import controlScreen02 from '../Assets/novus-control-screen-02.webp';
@@ -142,6 +143,7 @@ const CapabilityIcon = ({ type }) => {
 const AppProject = ({ project, index }) => {
   const [activeImage, setActiveImage] = useState(0);
   const thumbsRef = useRef(null);
+  const [deviceRef, deviceTilt] = useTilt(3);
   const images = imageMap[project.imageSet] || [];
   const thumbs = thumbMap[project.imageSet] || [];
   const logo = logoMap[project.logoKey];
@@ -159,7 +161,11 @@ const AppProject = ({ project, index }) => {
   }, [activeImage]);
 
   return (
-    <article className={`app-project${index % 2 !== 0 ? ' app-project--reverse' : ''}`}>
+    <article
+      className={`app-project${index % 2 !== 0 ? ' app-project--reverse' : ''}`}
+      data-reveal
+      data-reveal-delay={index * 70}
+    >
       <div className="app-project__content">
         <div className="app-project__eyebrow">
           <span className="app-project__category">{project.category}</span>
@@ -271,7 +277,7 @@ const AppProject = ({ project, index }) => {
         {images.length > 0 ? (
           <>
             <div className="app-project__device-stage">
-              <div className="app-project__device">
+              <div className="app-project__device" ref={deviceRef} {...deviceTilt}>
                 <span className="app-project__device-button app-project__device-button--power" aria-hidden="true" />
                 <span className="app-project__device-button app-project__device-button--volume" aria-hidden="true" />
                 <div className="app-project__device-screen">
@@ -386,7 +392,7 @@ const Projects = () => {
   return (
     <section id="projects" className="projects">
       <div className="projects__inner">
-        <div className="projects__header">
+        <div className="projects__header" data-reveal>
           <p className="section-label">
             <span className="section-label__index" aria-hidden="true">04</span>
             Work

@@ -1,5 +1,5 @@
 .experience {
-  padding: clamp(96px, 10vw, 150px) 32px;
+  padding: clamp(80px, 8vw, 118px) 32px;
   position: relative;
   border-top: 1px solid var(--hairline);
 }
@@ -151,7 +151,7 @@
 
 @media (max-width: 640px) {
   .experience {
-    padding: 80px 20px;
+    padding: 64px 20px;
   }
 
   .timeline__company {

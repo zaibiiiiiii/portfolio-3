@@ -1,5 +1,5 @@
 .faq {
-  padding: clamp(96px, 10vw, 150px) 32px;
+  padding: clamp(80px, 8vw, 118px) 32px;
   position: relative;
   border-top: 1px solid var(--hairline);
   background: var(--bg-soft);
@@ -73,6 +73,21 @@
   color: #fff;
 }
 
+/* Smooth open: the answer unwinds from a collapsed grid row. */
+.faq__answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease);
+}
+
+.faq__item[open] .faq__answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.faq__answer-wrap > .faq__answer {
+  overflow: hidden;
+}
+
 .faq__answer {
   max-width: 62ch;
   padding: 0 44px 22px 4px;
@@ -83,7 +98,7 @@
 
 @media (max-width: 640px) {
   .faq {
-    padding: 80px 20px;
+    padding: 64px 20px;
   }
 
   .faq__item summary {

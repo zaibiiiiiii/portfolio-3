@@ -1,11 +1,12 @@
 import TechBadge from '../TechBadge/TechBadge';
+import Ticker from './Ticker';
 import { skillGroups } from '../../utils/data';
 import './Skills.css';
 
 const Skills = () => (
   <section id="skills" className="skills">
     <div className="skills__inner">
-      <div className="skills__header">
+      <div className="skills__header" data-reveal>
         <p className="section-label">
           <span className="section-label__index" aria-hidden="true">03</span>
           Skills
@@ -18,8 +19,8 @@ const Skills = () => (
         </div>
 
         <div className="skills__groups">
-          {skillGroups.map((group) => (
-            <article key={group.title} className="skill-group">
+          {skillGroups.map((group, index) => (
+            <article key={group.title} className="skill-group" data-reveal data-reveal-delay={index * 50}>
               <h3 className="skill-group__title">{group.title}</h3>
               <p className="skill-group__description">{group.description}</p>
 
@@ -31,6 +32,8 @@ const Skills = () => (
             </article>
           ))}
         </div>
+
+        <Ticker />
       </div>
     </section>
 );
