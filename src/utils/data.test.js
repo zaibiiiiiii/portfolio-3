@@ -89,7 +89,8 @@ describe('portfolio content', () => {
 
     expect(foodsSpot.githubUrl).toBe('https://github.com/zaibiiiiiii/FoodsSpot');
     expect(lds.githubUrl).toBe('https://github.com/zaibiiiiiii/LDS-');
-    expect(alMadina.url).toBe('https://al-madina-six.vercel.app');
+    // Al-Madina's Vercel deployment is gone; only the source link remains.
+    expect(alMadina.url).toBeUndefined();
     expect(alMadina.githubUrl).toBe('https://github.com/zaibiiiiiii/Al-Madina');
     expect(dsiHospital.url).toBe('https://dsi-hospital.vercel.app/');
   });

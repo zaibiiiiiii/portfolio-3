@@ -430,15 +430,17 @@ const Projects = () => {
                   <span className="web-project__blurb">{project.blurb}</span>
                 </div>
                 <div className="web-project__links">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="web-project__link"
-                    aria-label={`Visit ${project.name} (opens in new tab)`}
-                  >
-                    Visit site <ExternalIcon />
-                  </a>
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="web-project__link"
+                      aria-label={`Visit ${project.name} (opens in new tab)`}
+                    >
+                      Visit site <ExternalIcon />
+                    </a>
+                  )}
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
