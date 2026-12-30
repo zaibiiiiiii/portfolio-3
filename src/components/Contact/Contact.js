@@ -82,7 +82,7 @@ const Contact = () => {
   return (
     <section id="contact" className="contact">
       <div className="contact__inner">
-        <div className="contact__left">
+        <div className="contact__left" data-reveal>
           <p className="section-label">
             <span className="section-label__index" aria-hidden="true">08</span>
             Contact
@@ -182,7 +182,7 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="contact__right">
+        <div className="contact__right" data-reveal data-reveal-delay="100">
           <div className="contact__card">
             <div className="contact__card-header">
               <span className="contact__card-title">Direct</span>

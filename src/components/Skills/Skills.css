@@ -1,6 +1,6 @@
 .skills {
   position: relative;
-  padding: clamp(96px, 10vw, 150px) 32px;
+  padding: clamp(80px, 8vw, 118px) 32px;
   border-top: 1px solid var(--hairline);
   background: var(--bg);
 }
@@ -12,7 +12,7 @@
 }
 
 .skills__header {
-  margin-bottom: 60px;
+  margin-bottom: 48px;
 }
 
 .skills__groups {
@@ -69,6 +69,6 @@
 
 @media (max-width: 640px) {
   .skills {
-    padding: 80px 20px;
+    padding: 64px 20px;
   }
 }

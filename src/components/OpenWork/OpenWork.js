@@ -28,7 +28,7 @@ const OpenWork = () => {
   return (
     <section id="openwork" className="openwork">
       <div className="openwork__inner">
-        <header className="openwork__header">
+        <header className="openwork__header" data-reveal>
           <p className="section-label">
             <span className="section-label__index" aria-hidden="true">05</span>
             Open work
@@ -42,6 +42,8 @@ const OpenWork = () => {
 
         <a
           className="openwork__graph"
+          data-reveal
+          data-reveal-delay="80"
           href={openWork.profileUrl}
           target="_blank"
           rel="noreferrer"
@@ -56,8 +58,8 @@ const OpenWork = () => {
         </a>
 
         <ul className="openwork__repos">
-          {openWork.repos.map((repo) => (
-            <li key={repo.name}>
+          {openWork.repos.map((repo, index) => (
+            <li key={repo.name} data-reveal data-reveal-delay={120 + index * 60}>
               <a className="openwork__repo" href={repo.url} target="_blank" rel="noreferrer">
                 <span className="openwork__repo-name">{repo.name}</span>
                 <span className="openwork__repo-description">{repo.description}</span>

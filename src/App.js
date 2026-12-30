@@ -11,8 +11,11 @@ import Faq from './components/Faq/Faq';
 import Contact from './components/Contact/Contact';
 import MobileCTA from './components/MobileCTA/MobileCTA';
 import RouteLine from './components/RouteLine/RouteLine';
+import useReveal from './hooks/useReveal';
 
 const App = () => {
+  useReveal();
+
   return (
     <>
       <RouteLine />

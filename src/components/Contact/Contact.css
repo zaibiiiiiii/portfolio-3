@@ -1,5 +1,5 @@
 .contact {
-  padding: clamp(96px, 10vw, 150px) 32px 0;
+  padding: clamp(80px, 8vw, 118px) 32px 0;
   position: relative;
 }
 
@@ -495,7 +495,7 @@
 
 @media (max-width: 640px) {
   .contact {
-    padding: 80px 20px 0;
+    padding: 64px 20px 0;
   }
 
   .contact__actions {

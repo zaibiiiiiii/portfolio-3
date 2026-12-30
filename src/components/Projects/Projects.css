@@ -1,6 +1,6 @@
 .projects {
   position: relative;
-  padding: clamp(96px, 10vw, 150px) 32px;
+  padding: clamp(80px, 8vw, 118px) 32px;
   background: var(--bg-soft);
   border-top: 1px solid var(--hairline);
   overflow: clip;
@@ -364,6 +364,8 @@
   box-shadow:
     0 16px 32px rgba(24, 48, 51, 0.14),
     inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+  transition: transform 0.25s var(--ease);
+  will-change: transform;
 }
 
 .app-project__device::before {
@@ -819,7 +821,7 @@
 
 @media (max-width: 640px) {
   .projects {
-    padding: 80px 20px;
+    padding: 64px 20px;
   }
 
   .projects__featured {
