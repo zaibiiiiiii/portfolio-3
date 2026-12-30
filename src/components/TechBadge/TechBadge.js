@@ -56,25 +56,27 @@ const aliasMap = {
   'mobile systems': 'mobile',
 };
 
-const iconConfigs = {
-  'firebase-cloud': { ink: '#FFB300', surface: 'rgba(255, 179, 0, 0.18)', border: 'rgba(255, 179, 0, 0.28)', icon: 'cloud' },
-  gps: { ink: '#F87171', surface: 'rgba(248, 113, 113, 0.18)', border: 'rgba(248, 113, 113, 0.28)', icon: 'gps' },
-  nfc: { ink: '#34D399', surface: 'rgba(52, 211, 153, 0.18)', border: 'rgba(52, 211, 153, 0.28)', icon: 'nfc' },
-  sync: { ink: '#A78BFA', surface: 'rgba(167, 139, 250, 0.18)', border: 'rgba(167, 139, 250, 0.28)', icon: 'sync' },
-  notifications: { ink: '#F59E0B', surface: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.28)', icon: 'bell' },
-  identity: { ink: '#FB7185', surface: 'rgba(251, 113, 133, 0.18)', border: 'rgba(251, 113, 133, 0.28)', icon: 'identity' },
-  rest: { ink: '#22C55E', surface: 'rgba(34, 197, 94, 0.18)', border: 'rgba(34, 197, 94, 0.28)', icon: 'rest' },
-  erp: { ink: '#38BDF8', surface: 'rgba(56, 189, 248, 0.18)', border: 'rgba(56, 189, 248, 0.28)', icon: 'erp' },
-  document: { ink: '#F97316', surface: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.28)', icon: 'document' },
-  web: { ink: '#F97316', surface: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.28)', icon: 'web' },
-  pipeline: { ink: '#0E7086', surface: 'rgba(14, 112, 134, 0.12)', border: 'rgba(14, 112, 134, 0.26)', icon: 'pipeline' },
-  qa: { ink: '#14B8A6', surface: 'rgba(20, 184, 166, 0.18)', border: 'rgba(20, 184, 166, 0.28)', icon: 'qa' },
-  crm: { ink: '#C084FC', surface: 'rgba(192, 132, 252, 0.18)', border: 'rgba(192, 132, 252, 0.28)', icon: 'crm' },
-  dashboard: { ink: '#4ADE80', surface: 'rgba(74, 222, 128, 0.18)', border: 'rgba(74, 222, 128, 0.28)', icon: 'dashboard' },
-  logistics: { ink: '#F97316', surface: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.28)', icon: 'logistics' },
-  mobile: { ink: '#38BDF8', surface: 'rgba(56, 189, 248, 0.18)', border: 'rgba(56, 189, 248, 0.28)', icon: 'mobile' },
-  team: { ink: '#A3E635', surface: 'rgba(163, 230, 53, 0.18)', border: 'rgba(163, 230, 53, 0.28)', icon: 'team' },
-  shield: { ink: '#60A5FA', surface: 'rgba(96, 165, 250, 0.18)', border: 'rgba(96, 165, 250, 0.28)', icon: 'shield' },
+// Icon shapes per category. Colors are deliberately neutral: icons take
+// their text role's color, and only real brand marks keep brand colors.
+const iconShapes = {
+  'firebase-cloud': 'cloud',
+  gps: 'gps',
+  nfc: 'nfc',
+  sync: 'sync',
+  notifications: 'bell',
+  identity: 'identity',
+  rest: 'rest',
+  erp: 'erp',
+  document: 'document',
+  web: 'web',
+  pipeline: 'pipeline',
+  qa: 'qa',
+  crm: 'crm',
+  dashboard: 'dashboard',
+  logistics: 'logistics',
+  mobile: 'mobile',
+  team: 'team',
+  shield: 'shield',
 };
 
 const normalizeLabel = (label) => label.toLowerCase().replace(/[&|/]+/g, ' and ').replace(/\s+/g, ' ').trim();
@@ -249,33 +251,35 @@ const hexToRgba = (hex, alpha) => {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 };
 
-const BRAND_DARK_INK = '#E7F4F0';
-
 const TechBadge = ({ label, variant = 'tag' }) => {
   const normalizedLabel = normalizeLabel(label);
   const iconKey = aliasMap[normalizedLabel];
   const brand = brandIcons[iconKey];
-  const iconConfig = iconConfigs[iconKey];
-  const icon = iconConfig ? iconLibrary[iconConfig.icon] : null;
+  const shape = iconShapes[iconKey];
+  const icon = shape ? iconLibrary[shape] : null;
   const abbreviation = getAbbreviation(label);
-
-  // Official brand marks keep their real brand colors.
-  const ink = brand ? brand.hex : iconConfig?.ink || '#D1D9E8';
-  const glowHex = brand ? brand.hex : BRAND_DARK_INK;
 
   return (
     <span
       className={`tech-badge tech-badge--${variant}`}
       aria-label={`${label} skill`}
-      style={{
-        '--tech-ink': ink,
-        '--tech-surface': brand ? hexToRgba(glowHex, 0.14) : iconConfig?.surface || 'rgba(209, 217, 232, 0.12)',
-        '--tech-border': brand ? hexToRgba(glowHex, 0.3) : iconConfig?.border || 'rgba(209, 217, 232, 0.2)',
-      }}
+      style={
+        brand
+          ? {
+              '--tech-ink': brand.hex,
+              '--tech-surface': hexToRgba(brand.hex, 0.12),
+              '--tech-border': hexToRgba(brand.hex, 0.24),
+            }
+          : {
+              '--tech-ink': 'var(--text-secondary)',
+              '--tech-surface': 'var(--surface)',
+              '--tech-border': 'var(--hairline)',
+            }
+      }
     >
       <span className="tech-badge__icon">
         {brand ? (
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill={ink}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
             <path d={brand.d} />
           </svg>
         ) : (

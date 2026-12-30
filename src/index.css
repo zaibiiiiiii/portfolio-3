@@ -4,34 +4,43 @@
   padding: 0;
 }
 
+/*
+  Palette: duty-log paper (light) and control-room ink (dark).
+  One signal teal carries the accent; surfaces stay neutral.
+*/
 :root {
   color-scheme: light;
-  --bg: #fcfcfb;
-  --bg-soft: #f5f7f7;
-  --ink: #101619;
-  --ink-soft: #2a3539;
-  --text-secondary: #45535a;
-  --text-muted: #66747b;
-  --hairline: #e5eaeb;
+  --bg: #f5f4f0;
+  --bg-soft: #ecebe6;
+  --surface: #fcfbf8;
+  --ink: #15201c;
+  --ink-soft: #2a3a34;
+  --text-secondary: #47564f;
+  --text-muted: #67756e;
+  --hairline: rgba(21, 32, 28, 0.1);
   --accent: #0e7086;
-  --accent-ink: #0a5563;
+  --accent-ink: #0a5462;
+  --positive: #16a34a;
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Menlo', monospace;
-  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.15s var(--ease);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0c1316;
-  --bg-soft: #10191c;
-  --ink: #f1f7f6;
-  --ink-soft: #cfe4e0;
-  --text-secondary: #a8bdb9;
-  --text-muted: #66c9ae;
-  --hairline: #1e2b2f;
+  --bg: #0a0f11;
+  --bg-soft: #0e1417;
+  --surface: #131b1e;
+  --ink: #e7ece9;
+  --ink-soft: #c4d2cd;
+  --text-secondary: #9fb0aa;
+  --text-muted: #74857e;
+  --hairline: rgba(231, 236, 233, 0.09);
   --accent: #66c9ae;
   --accent-ink: #8fe3c7;
+  --positive: #4cc38a;
 }
 
 html {
@@ -49,17 +58,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* film grain: kills the flat-white feel, imperceptible unless you look */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-}
-
 #root {
   position: relative;
   isolation: isolate;
@@ -72,7 +70,7 @@ main {
 
 ::selection {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
 }
 
 ::-webkit-scrollbar {
@@ -84,7 +82,7 @@ main {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c9d2d4;
+  background: var(--text-muted);
   border-radius: 999px;
   border: 2px solid var(--bg);
 }
@@ -101,7 +99,8 @@ img {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
@@ -124,7 +123,7 @@ button {
   padding: 10px 14px;
   border-radius: 10px;
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   transform: translateY(-180%);
   transition: transform 0.2s ease;
 }
@@ -135,44 +134,47 @@ button {
 
 /* ───────────────────────────────────────────
    Section scaffolding
-   Numbered mono index + editorial title
+   Waypoint label: mono index + plain name
    ─────────────────────────────────────────── */
 .section-label {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-weight: 500;
+  color: var(--text-muted);
   margin-bottom: 20px;
 }
 
 .section-label::before {
   content: '';
-  align-self: center;
-  width: 28px;
-  height: 1px;
-  background: var(--accent);
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--accent);
+  border-radius: 2px;
+}
+
+.section-label__index {
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.6vw, 58px);
-  line-height: 1.04;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: 20ch;
+  max-width: 24ch;
   margin-bottom: 18px;
 }
 
 .section-subtitle {
   max-width: 560px;
-  font-size: 17px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--text-secondary);
 }
 
@@ -183,13 +185,11 @@ button {
   background: var(--hairline);
 }
 
-/* Mono overline used inside cards / lists */
+/* Small mono meta used inside cards and lists */
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
@@ -206,12 +206,12 @@ button {
 }
 
 /* ───────────────────────────────────────────
-   Animations
+   Motion — one entrance on load, nothing loops
    ─────────────────────────────────────────── */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(12px);
   }
 
   to {
@@ -221,22 +221,17 @@ button {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes subtlePulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+  animation: fadeUp 0.45s var(--ease) forwards;
 }
 
 @media (max-width: 640px) {
   .section-title {
-    font-size: clamp(32px, 8.5vw, 44px);
-    line-height: 1.06;
+    font-size: clamp(30px, 8.5vw, 40px);
+    line-height: 1.08;
   }
 
   .section-subtitle {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 

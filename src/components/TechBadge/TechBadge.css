@@ -4,7 +4,6 @@
   gap: 7px;
   min-width: 0;
   color: var(--ink);
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .tech-badge__icon {
@@ -15,13 +14,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: color-mix(in srgb, var(--tech-surface) 45%, white);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tech-border) 55%, transparent);
+  background: var(--tech-surface);
+  box-shadow: inset 0 0 0 1px var(--tech-border);
   color: var(--tech-ink);
-}
-
-.tech-badge:hover .tech-badge__icon {
-  transform: scale(1.12);
 }
 
 .tech-badge__icon svg {
@@ -37,30 +32,19 @@
 
 .tech-badge__monogram {
   font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
-/* ─── Skill variant: quiet chip in a wrapping row ─── */
+/* ─── Skill variant: chip in a wrapping row ─── */
 .tech-badge--skill {
   width: auto;
   min-height: 32px;
-  padding: 4px 11px 4px 5px;
-  border-radius: 999px;
-  background: #fff;
+  padding: 4px 12px 4px 6px;
+  border-radius: 8px;
+  background: var(--surface);
   border: 1px solid var(--hairline);
-}
-
-[data-theme='dark'] .tech-badge--skill {
-  background: #10191c;
-  border-color: var(--hairline);
-}
-
-.tech-badge--skill:hover {
-  border-color: color-mix(in srgb, var(--tech-ink) 40%, transparent);
-  transform: translateY(-1px);
 }
 
 .tech-badge--skill::before {
@@ -69,26 +53,24 @@
 
 .tech-badge--skill .tech-badge__label {
   font-size: 13px;
-  font-weight: 550;
+  font-weight: 500;
   color: var(--ink);
 }
 
 /* ─── Tag variant ─── */
 .tech-badge--tag {
   min-height: 26px;
-  padding: 3px 10px 3px 4px;
-  border-radius: 999px;
-  background: #fff;
+  padding: 3px 10px 3px 5px;
+  border-radius: 6px;
+  background: transparent;
   border: 1px solid var(--hairline);
 }
 
-[data-theme='dark'] .tech-badge--tag {
-  background: #10191c;
-  border-color: var(--hairline);
-}
-
-.tech-badge--tag:hover {
-  border-color: color-mix(in srgb, var(--tech-ink) 40%, transparent);
+.tech-badge--tag:hover,
+.tech-badge--tag:focus-visible,
+.tech-badge--skill:hover,
+.tech-badge--skill:focus-visible {
+  border-color: var(--text-muted);
 }
 
 .tech-badge--tag .tech-badge__icon {
@@ -106,9 +88,4 @@
   font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
-}
-
-/* Fix icon surface mix for dark mode — don't always mix with white */
-.tech-badge__icon {
-  background: color-mix(in srgb, var(--tech-surface) 45%, var(--bg));
 }

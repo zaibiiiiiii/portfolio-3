@@ -22,8 +22,8 @@ test.describe('Portfolio Dark Mode Verification', () => {
     const ink = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim());
     const accent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
 
-    expect(bg).toBe('#fcfcfb');
-    expect(ink).toBe('#101619');
+    expect(bg).toBe('#f5f4f0');
+    expect(ink).toBe('#15201c');
     expect(accent).toBe('#0e7086');
 
     // Take screenshot of light mode hero
@@ -60,8 +60,8 @@ test.describe('Portfolio Dark Mode Verification', () => {
     const ink = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim());
     const accent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
 
-    expect(bg).toBe('#0c1316');
-    expect(ink).toBe('#f1f7f6');
+    expect(bg).toBe('#0a0f11');
+    expect(ink).toBe('#e7ece9');
     expect(accent).toBe('#66c9ae');
 
     // Verify color-scheme changed
@@ -108,7 +108,7 @@ test.describe('Portfolio Dark Mode Verification', () => {
     expect(htmlTheme).toBeNull();
 
     const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
-    expect(bg).toBe('#fcfcfb');
+    expect(bg).toBe('#f5f4f0');
   });
 
   test('Theme toggle aria-label updates', async ({ page }) => {

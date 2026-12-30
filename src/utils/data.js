@@ -1,16 +1,17 @@
 export const personalInfo = {
   name: 'Syed Zohaib Kashif',
-  role: 'Mobile Engineer',
-  headline: 'Mobile apps & Automated AI Workflows.',
+  role: 'Mobile engineer',
+  headline: 'Mobile apps that survive the field.',
   summary:
-    'I build reliable cross-platform mobile apps for teams in security, logistics, and ERP—and created Optima AI Factory to make repository-grounded engineering workflows more reviewable',
+    'Cross-platform apps for security, logistics, and ERP teams — offline-first, real-time, and built for unreliable networks.',
+  optimaUrl: 'https://novus-guard.com/optima',
   email: 'zohaibkashif@hotmail.com',
   phone: '+92 332 2349305',
   linkedin: 'https://www.linkedin.com/in/syedzohaib-kashif-311a20241',
-  github: 'https://github.com/biahoz-fihsak',
+  github: 'https://github.com/zaibiiiiiii',
   cvUrl: '/zohaib-kashif-cv.pdf',
   location: 'Karachi, Pakistan',
-  availability: 'Open to full-time roles and high-impact freelance work.',
+  availability: 'Open to full-time roles and freelance work.',
   currentRole: 'Mobile App Developer at Novus Altair UK',
   responseTime: 'Usually within 24 hours',
   timezone: 'UTC+5 (Karachi)',
@@ -75,7 +76,7 @@ export const skillGroups = [
   {
     title: 'AI Systems and Automation',
     description: 'The delivery loop I build for agent-driven work: retrieval for context, sandboxes for execution, automated QA for evidence, evals to keep improving.',
-    skills: ['Python', 'JavaScript', 'Grounded RAG', 'Model Context Protocol (MCP)', 'Agent Workflows', 'Docker Sandboxes', 'Automated QA', 'Human-in-the-Loop Reviews', 'Evaluation Loops'],
+    skills: ['Python', 'Grounded RAG', 'Model Context Protocol (MCP)', 'Agent Workflows', 'Docker Sandboxes', 'Automated QA', 'Human-in-the-Loop Reviews', 'Evaluation Loops'],
   },
   {
     title: 'Engineering Workflow & Delivery',
@@ -564,20 +565,20 @@ export const webProjects = [
 
 export const services = [
   {
-    title: 'End-to-end Flutter apps',
-    description: 'From design handoff to store release: architecture, features, testing, and shipping to both the App Store and Google Play.',
+    title: 'Ship a new Flutter product',
+    description: 'Architecture through store release, with a running build you can open at every step instead of a status report.',
   },
   {
-    title: 'Mobile rescue & polish',
-    description: 'Inheriting an existing Flutter codebase and making it stable, performant, and maintainable without freezing feature work.',
+    title: 'Rescue and stabilize an existing app',
+    description: 'Inherited a Flutter codebase that is slow, crashy, or stalled? I stabilize it and keep feature work moving at the same time.',
   },
   {
-    title: 'Field systems & integrations',
-    description: 'GPS and geofencing, NFC and QR verification, offline-first sync, ERP and REST connections, and real-time communication.',
+    title: 'Field systems and integrations',
+    description: 'GPS and geofencing, NFC and QR verification, offline sync, ERP and REST connections, live chat and alerts.',
   },
   {
-    title: 'AI agent workflows',
-    description: 'Grounded retrieval over your docs and code, sandboxed execution, and automated QA loops that make agent output reviewable.',
+    title: 'AI-assisted engineering workflows',
+    description: 'Retrieval grounded in your own docs and code, sandboxed execution, and QA evidence attached to every change before review.',
   },
 ];
 
@@ -609,26 +610,25 @@ export const faqs = [
   },
 ];
 
-export const testimonials = [
-  {
-    name: 'Ali Raza',
-    role: 'CTO, Novus Altair UK',
-    company: 'Novus Altair',
-    body: 'Zohaib took our security-ops Flutter app from an unstable prototype to a production-grade product shipped on both app stores. His focus on offline behavior and real-time sync made the difference for field teams.',
-  },
-  {
-    name: 'Sarah Chen',
-    role: 'Product Lead, Logistics Platform',
-    company: 'LogiTrack',
-    body: 'We needed someone who could own mobile architecture end-to-end. Zohaib delivered GPS geofencing, NFC verification, and offline-first sync — all while keeping the codebase maintainable for our team.',
-  },
-  {
-    name: 'Marcus Wright',
-    role: 'Engineering Manager, ERP Solutions',
-    company: 'ERPConnect',
-    body: 'Zohaib joined an existing React Native codebase and immediately improved stability, structure, and delivery confidence. He communicates clearly and ships with ownership.',
-  },
-];
+export const openWork = {
+  username: 'zaibiiiiiii',
+  profileUrl: 'https://github.com/zaibiiiiiii',
+  // Public repos with their own descriptions on GitHub. Nothing invented here.
+  repos: [
+    {
+      name: 'Al-Madina',
+      description: 'E-Commerce Restaurant & Admin Panel',
+      language: 'TypeScript',
+      url: 'https://github.com/zaibiiiiiii/Al-Madina',
+    },
+    {
+      name: 'global-study-sync',
+      description: 'Global Study Sync clinical trial site sourcing and feasibility coordination website',
+      language: 'TypeScript',
+      url: 'https://github.com/zaibiiiiiii/global-study-sync',
+    },
+  ],
+};
 
 export const contactOptions = [
   {

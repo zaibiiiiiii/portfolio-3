@@ -82,11 +82,10 @@
   justify-content: center;
   font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   color: #fff;
   background: var(--ink);
-  transition: var(--transition);
+  transition: background var(--transition);
 }
 
 [data-theme='dark'] .navbar__logo-mark {
@@ -95,8 +94,7 @@
 }
 
 .navbar__logo:hover .navbar__logo-mark {
-  background: var(--accent);
-  transform: rotate(-4deg);
+  background: var(--accent-ink);
 }
 
 .navbar__logo-text {
@@ -183,8 +181,7 @@
 
 .navbar__cta:hover,
 .navbar__cta:focus-visible {
-  background: var(--accent);
-  transform: translateY(-1px);
+  background: var(--accent-ink);
 }
 
 .navbar__theme-toggle {
@@ -305,10 +302,8 @@
     margin-bottom: 4px;
     font-family: var(--font-mono);
     color: var(--accent);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 500;
   }
 
   .navbar__menu-heading h2 {
@@ -361,7 +356,7 @@
     padding: 0 14px;
     color: var(--ink);
     font-size: 15px;
-    font-weight: 550;
+    font-weight: 500;
   }
 
   .navbar__link::after {
@@ -403,7 +398,7 @@
   .navbar__menu-cta strong {
     color: var(--accent-ink);
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 500;
   }
 }
 

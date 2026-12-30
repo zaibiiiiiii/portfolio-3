@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import { contactChecklist, contactOptions, personalInfo } from '../../utils/data';
 import './Contact.css';
 
@@ -43,7 +42,6 @@ export const buildContactEmailUrl = ({ name, email, interest, message }) => {
 };
 
 const Contact = () => {
-  const [ref, isVisible] = useIntersectionObserver();
   const [copyStatus, setCopyStatus] = useState('');
   const [formStatus, setFormStatus] = useState('');
   const [emailDraftUrl, setEmailDraftUrl] = useState('');
@@ -82,11 +80,14 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="contact" ref={ref}>
-      <div className={`contact__inner${isVisible ? ' contact__inner--visible' : ''}`}>
+    <section id="contact" className="contact">
+      <div className="contact__inner">
         <div className="contact__left">
-          <p className="section-label">Contact</p>
-          <h2 className="section-title">If the problem is messy, mobile is involved, and reliability matters, I can help.</h2>
+          <p className="section-label">
+            <span className="section-label__index" aria-hidden="true">08</span>
+            Contact
+          </p>
+          <h2 className="section-title">If the problem is messy and mobile is involved, I can help.</h2>
           <p className="contact__description">
             I am open to full-time roles, focused freelance work, and conversations around improving an
             existing mobile product. The fastest way to reach me is email.
@@ -184,10 +185,7 @@ const Contact = () => {
         <div className="contact__right">
           <div className="contact__card">
             <div className="contact__card-header">
-              <span className="contact__card-dot contact__card-dot--red" />
-              <span className="contact__card-dot contact__card-dot--yellow" />
-              <span className="contact__card-dot contact__card-dot--green" />
-              <span className="contact__card-title">Start a conversation</span>
+              <span className="contact__card-title">Direct</span>
             </div>
 
             <div className="contact__card-body">
@@ -238,7 +236,7 @@ const Contact = () => {
                   </span>
                   <div>
                     <span className="contact__info-label">GitHub</span>
-                    <span className="contact__info-value">See code and experiments</span>
+                    <span className="contact__info-value">@zaibiiiiiii</span>
                   </div>
                 </a>
               </div>
@@ -305,7 +303,7 @@ const Contact = () => {
 
         <div className="footer__bottom">
           <p className="footer__text">
-            © {new Date().getFullYear()} Syed Zohaib Kashif <span aria-hidden="true">·</span> Designed and built with care
+            © {new Date().getFullYear()} Syed Zohaib Kashif
           </p>
         </div>
       </footer>

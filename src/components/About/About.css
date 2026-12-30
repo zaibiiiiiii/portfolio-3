@@ -10,14 +10,6 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
   gap: clamp(40px, 6vw, 90px);
   align-items: start;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.about__inner--visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .about__content {
@@ -30,6 +22,20 @@
   font-size: 16.5px;
   line-height: 1.8;
   color: var(--text-secondary);
+}
+
+.about__link {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--hairline);
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.about__link:hover,
+.about__link:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 .about__text:first-of-type::first-letter {
@@ -68,11 +74,9 @@
 
 .about__detail-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .about__detail-value {
@@ -102,16 +106,10 @@
 
 .about__card-kicker {
   display: block;
-  min-height: 0;
-  padding: 0;
-  border-radius: 0;
-  background: none;
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
   margin-bottom: 10px;
 }
 
@@ -187,10 +185,8 @@
 
 .about__mini-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-muted);
 }
 

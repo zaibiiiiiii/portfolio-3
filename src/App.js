@@ -5,18 +5,17 @@ import About from './components/About/About';
 import Experience from './components/Experience/Experience';
 import Skills from './components/Skills/Skills';
 import Projects from './components/Projects/Projects';
+import OpenWork from './components/OpenWork/OpenWork';
 import Services from './components/Services/Services';
-import Testimonials from './components/Testimonials/Testimonials';
-import ParallaxBand from './components/ParallaxBand/ParallaxBand';
 import Faq from './components/Faq/Faq';
 import Contact from './components/Contact/Contact';
 import MobileCTA from './components/MobileCTA/MobileCTA';
-import ScrollProgress from './components/ScrollProgress/ScrollProgress';
+import RouteLine from './components/RouteLine/RouteLine';
 
 const App = () => {
   return (
     <>
-      <ScrollProgress />
+      <RouteLine />
       <ThemeProvider>
         <Navbar />
         <main id="main-content" tabIndex={-1}>
@@ -25,9 +24,8 @@ const App = () => {
           <Experience />
           <Skills />
           <Projects />
+          <OpenWork />
           <Services />
-          <Testimonials />
-          <ParallaxBand />
           <Faq />
           <Contact />
         </main>

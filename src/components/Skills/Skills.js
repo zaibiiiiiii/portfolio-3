@@ -1,16 +1,15 @@
-import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import TechBadge from '../TechBadge/TechBadge';
 import { skillGroups } from '../../utils/data';
 import './Skills.css';
 
-const Skills = () => {
-  const [ref, isVisible] = useIntersectionObserver();
-
-  return (
-    <section id="skills" className="skills" ref={ref}>
-      <div className={`skills__inner${isVisible ? ' skills__inner--visible' : ''}`}>
-        <div className="skills__header">
-          <p className="section-label">Skills</p>
+const Skills = () => (
+  <section id="skills" className="skills">
+    <div className="skills__inner">
+      <div className="skills__header">
+        <p className="section-label">
+          <span className="section-label__index" aria-hidden="true">03</span>
+          Skills
+        </p>
           <h2 className="section-title">The stack behind the work</h2>
           <p className="section-subtitle">
             I keep the tooling story simple: strong cross-platform foundations, reliable integrations,
@@ -19,12 +18,8 @@ const Skills = () => {
         </div>
 
         <div className="skills__groups">
-          {skillGroups.map((group, index) => (
-            <article
-              key={group.title}
-              className="skill-group"
-              style={{ animationDelay: `${index * 0.08}s` }}
-            >
+          {skillGroups.map((group) => (
+            <article key={group.title} className="skill-group">
               <h3 className="skill-group__title">{group.title}</h3>
               <p className="skill-group__description">{group.description}</p>
 
@@ -38,7 +33,6 @@ const Skills = () => {
         </div>
       </div>
     </section>
-  );
-};
+);
 
 export default Skills;

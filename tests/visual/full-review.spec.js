@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test.describe('Full Portfolio Visual Review - Light & Dark', () => {
-  const sections = ['hero', 'about', 'experience', 'skills', 'projects', 'services', 'testimonials', 'faq', 'contact'];
+  const sections = ['hero', 'about', 'experience', 'skills', 'projects', 'openwork', 'services', 'faq', 'contact'];
 
   test.use({
     viewport: { width: 1280, height: 900 },
@@ -22,16 +22,16 @@ test.describe('Full Portfolio Visual Review - Light & Dark', () => {
     await expect(page.locator('#experience')).toBeVisible();
     await expect(page.locator('#skills')).toBeVisible();
     await expect(page.locator('#projects')).toBeVisible();
+    await expect(page.locator('#openwork')).toBeVisible();
     await expect(page.locator('#services')).toBeVisible();
-    await expect(page.locator('#testimonials')).toBeVisible();
     await expect(page.locator('#faq')).toBeVisible();
     await expect(page.locator('#contact')).toBeVisible();
 
-    // Hero headline should show correct identity
-    await expect(page.locator('.hero__headline')).toContainText('Mobile Engineer');
+    // Hero headline should show the real positioning
+    await expect(page.locator('.hero__headline')).toContainText('survive the field');
 
-    // Availability badge should be visible
-    await expect(page.locator('.hero__availability-badge')).toContainText('Available for hire');
+    // Availability should be visible as quiet text
+    await expect(page.locator('.hero__availability')).toContainText('Open to');
 
     // Contact form should be present
     await expect(page.locator('form.contact__form')).toBeVisible();
@@ -58,8 +58,8 @@ test.describe('Full Portfolio Visual Review - Light & Dark', () => {
     // Verify dark CSS variables are applied
     const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
     const ink = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim());
-    expect(bg).toBe('#0c1316');
-    expect(ink).toBe('#f1f7f6');
+    expect(bg).toBe('#0a0f11');
+    expect(ink).toBe('#e7ece9');
 
     // Check all sections are still visible in dark mode
     for (const section of sections) {
