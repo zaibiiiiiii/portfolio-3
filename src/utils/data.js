@@ -531,7 +531,6 @@ export const webProjects = [
   },
   {
     name: 'Al-Madina',
-    url: 'https://al-madina-six.vercel.app',
     githubUrl: 'https://github.com/zaibiiiiiii/Al-Madina',
     category: 'Next.js · E-commerce',
     blurb:
@@ -554,12 +553,6 @@ export const webProjects = [
     url: 'https://kamarelief.org',
     category: 'WordPress',
     blurb: 'Nonprofit website designed to communicate mission, trust, and action clearly.',
-  },
-  {
-    name: 'Oak Business Consultant',
-    url: 'https://oakbusinessconsultant.com',
-    category: 'WordPress',
-    blurb: 'Business services site built to present offerings and credibility cleanly.',
   },
 ];
 
