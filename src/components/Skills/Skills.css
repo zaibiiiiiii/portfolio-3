@@ -9,18 +9,6 @@
   position: relative;
   max-width: 1200px;
   margin: 0 auto;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.skills__inner--visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.skills__inner--visible .skill-group {
-  animation: fadeUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .skills__header {
@@ -41,8 +29,6 @@
   padding: 26px 0 30px;
   border-top: 1px solid var(--ink);
   background: none;
-  opacity: 0;
-  transition: none;
 }
 
 .skill-group:hover {

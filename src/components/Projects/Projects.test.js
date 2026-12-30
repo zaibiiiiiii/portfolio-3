@@ -39,10 +39,7 @@ describe('project gallery widget', () => {
 
   test('renders a phone preview and real app store links for published apps', () => {
     expect(container.querySelectorAll('.app-project__device').length).toBe(3);
-    expect(container.querySelector('.app-project__device-caption').textContent).toContain(
-      'Product screen'
-    );
-    expect(container.querySelector('.app-project__device-stage .app-project__device-caption')).toBeNull();
+    expect(container.querySelectorAll('.app-project__caption').length).toBe(3);
     expect(
       container.querySelector(
         'a[href="https://apps.apple.com/us/app/novus-control/id1464115021"]'

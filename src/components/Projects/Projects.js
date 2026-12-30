@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import TechBadge from '../TechBadge/TechBadge';
-import { personalInfo, projects, webProjects } from '../../utils/data';
+import { projects, webProjects } from '../../utils/data';
 import controlScreen01 from '../Assets/novus-control-screen-01.webp';
 import controlScreen02 from '../Assets/novus-control-screen-02.webp';
 import controlScreen03 from '../Assets/novus-control-screen-03.webp';
@@ -131,11 +129,11 @@ const CapabilityIcon = ({ type }) => {
     checkpoint: <><path d="M4 4h5v5H4zM15 4h5v5h-5zM4 15h5v5H4z" /><path d="M15 15h2v2h-2zm4 0v5m-4-1h2m2-4h1" /></>,
     positioning: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
     wearable: <><rect x="7" y="5" width="10" height="14" rx="3" /><path d="m9 2-1 3m7-3 1 3m-7 14 1 3m7-3 1 3M10 12h4" /></>,
-    camera: <><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" /><circle cx="12" cy="13" r="3" /></>,
+    camera: <><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4c-1.1 0-2-.9-2-2V9a2 2 0 0 1 2-2Z" /><circle cx="12" cy="13" r="3" /></>,
   };
 
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {icons[type] || icons.overview}
     </svg>
   );
@@ -143,15 +141,7 @@ const CapabilityIcon = ({ type }) => {
 
 const AppProject = ({ project, index }) => {
   const [activeImage, setActiveImage] = useState(0);
-  const deviceRef = useRef(null);
   const thumbsRef = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: deviceRef,
-    offset: ['start end', 'end start'],
-  });
-  const deviceY = useTransform(scrollYProgress, [0, 1], [18, -18]);
-  const deviceRotate = useTransform(scrollYProgress, [0, 1], [2.5, -2.5]);
   const images = imageMap[project.imageSet] || [];
   const thumbs = thumbMap[project.imageSet] || [];
   const logo = logoMap[project.logoKey];
@@ -163,18 +153,13 @@ const AppProject = ({ project, index }) => {
     const strip = thumbsRef.current;
     const el = strip?.children[activeImage];
     if (!strip || !el) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const left = el.offsetLeft - (strip.clientWidth - el.clientWidth) / 2;
     strip.scrollTo?.({ left, behavior: reduceMotion ? 'auto' : 'smooth' });
-  }, [activeImage, reduceMotion]);
+  }, [activeImage]);
 
   return (
-    <motion.article
-      className={`app-project${index % 2 !== 0 ? ' app-project--reverse' : ''}`}
-      initial={reduceMotion ? false : { opacity: 0, y: 48 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
-    >
+    <article className={`app-project${index % 2 !== 0 ? ' app-project--reverse' : ''}`}>
       <div className="app-project__content">
         <div className="app-project__eyebrow">
           <span className="app-project__category">{project.category}</span>
@@ -226,7 +211,7 @@ const AppProject = ({ project, index }) => {
         </div>
 
         <details className="app-project__details">
-          <summary>More implementation details</summary>
+          <summary>Implementation notes</summary>
           <ul className="app-project__highlights">
             {project.highlights.map((item) => (
               <li key={item}>{item}</li>
@@ -238,15 +223,6 @@ const AppProject = ({ project, index }) => {
           {project.tags.map((tag) => (
             <TechBadge key={tag} label={tag} variant="tag" />
           ))}
-        </div>
-
-        <div className="app-project__actions">
-          <a href="#contact" className="app-project__cta app-project__cta--primary">
-            Request a walkthrough
-          </a>
-          <a href={`mailto:${personalInfo.email}`} className="app-project__cta app-project__cta--secondary">
-            Email for details
-          </a>
         </div>
 
         {project.storeLinks && (
@@ -291,18 +267,11 @@ const AppProject = ({ project, index }) => {
         )}
       </div>
 
-      <div className="app-project__visuals" ref={deviceRef}>
+      <div className="app-project__visuals">
         {images.length > 0 ? (
           <>
             <div className="app-project__device-stage">
-              <motion.div
-                className="app-project__device"
-                style={{
-                  y: reduceMotion ? 0 : deviceY,
-                  rotateX: reduceMotion ? 0 : deviceRotate,
-                  rotateY: index % 2 === 0 ? -1.5 : 1.5,
-                }}
-              >
+              <div className="app-project__device">
                 <span className="app-project__device-button app-project__device-button--power" aria-hidden="true" />
                 <span className="app-project__device-button app-project__device-button--volume" aria-hidden="true" />
                 <div className="app-project__device-screen">
@@ -313,13 +282,7 @@ const AppProject = ({ project, index }) => {
                     loading="lazy"
                   />
                 </div>
-              </motion.div>
-            </div>
-            <div className="app-project__device-caption">
-              <span className="app-project__device-caption-dot" />
-              <span>Product screen</span>
-              <span className="app-project__device-caption-separator" />
-              <span>{activeGallery?.label}</span>
+              </div>
             </div>
 
             {activeGallery && (
@@ -330,38 +293,33 @@ const AppProject = ({ project, index }) => {
             )}
 
             {project.gallery?.length > 1 && (
-              <>
-                <p className="app-project__gallery-hint">
-                  Browse all {project.gallery.length} screens · tap one to preview it on the device
-                </p>
-                <div
-                  ref={thumbsRef}
-                  className="app-project__thumbs"
-                  aria-label={`${project.name} screenshots`}
-                >
-                  {project.gallery.map((item, thumbIndex) => (
-                    <button
-                      key={item.label}
-                      type="button"
-                      className={`app-project__thumb${activeImage === thumbIndex ? ' app-project__thumb--active' : ''}`}
-                      onClick={() => setActiveImage(thumbIndex)}
-                      aria-label={`Show ${project.name} ${item.label}`}
-                      aria-pressed={activeImage === thumbIndex}
-                    >
-                      <img
-                        src={thumbs[thumbIndex]}
-                        alt=""
-                        className="app-project__thumb-image"
-                        loading="lazy"
-                        aria-hidden="true"
-                      />
-                      <span className="app-project__thumb-label">
-                        {item.shortLabel || item.label}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </>
+              <div
+                ref={thumbsRef}
+                className="app-project__thumbs"
+                aria-label={`${project.name} screenshots`}
+              >
+                {project.gallery.map((item, thumbIndex) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    className={`app-project__thumb${activeImage === thumbIndex ? ' app-project__thumb--active' : ''}`}
+                    onClick={() => setActiveImage(thumbIndex)}
+                    aria-label={`Show ${project.name} ${item.label}`}
+                    aria-pressed={activeImage === thumbIndex}
+                  >
+                    <img
+                      src={thumbs[thumbIndex]}
+                      alt=""
+                      className="app-project__thumb-image"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <span className="app-project__thumb-label">
+                      {item.shortLabel || item.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
             )}
           </>
         ) : project.workflow?.length > 0 ? (
@@ -383,7 +341,7 @@ const AppProject = ({ project, index }) => {
           </div>
         ) : null}
       </div>
-    </motion.article>
+    </article>
   );
 };
 
@@ -420,22 +378,23 @@ const OtherProject = ({ project }) => (
 );
 
 const Projects = () => {
-  const [ref, isVisible] = useIntersectionObserver();
   const featuredProjects = projects
     .filter((project) => project.featured)
     .sort((a, b) => (a.featuredOrder || a.id) - (b.featuredOrder || b.id));
   const otherProjects = projects.filter((project) => !project.featured);
 
   return (
-    <section id="projects" className="projects" ref={ref}>
-      <div className={`projects__inner${isVisible ? ' projects__inner--visible' : ''}`}>
+    <section id="projects" className="projects">
+      <div className="projects__inner">
         <div className="projects__header">
-          <p className="section-label">Projects</p>
-          <h2 className="section-title">A self-improving AI engineering harness. <span className="projects__title-highlight">Plus products built for real work.</span></h2>
+          <p className="section-label">
+            <span className="section-label__index" aria-hidden="true">04</span>
+            Work
+          </p>
+          <h2 className="section-title">Shipped, maintained, and still in the field.</h2>
           <p className="section-subtitle">
-            Optima grounds agents in repository knowledge and guardrails, routes work to a fitting
-            model and agent, and closes the loop with isolated execution, QA, and feedback. My mobile
-            products bring the same focus on dependable delivery to real-world teams.
+            Security-operations apps on both stores, a repository-grounded AI harness, and the
+            products around them — with the product decisions and the engineering written out.
           </p>
           <p className="projects__note">
             Some client work is private, so these case studies focus on the product decisions and

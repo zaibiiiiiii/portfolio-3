@@ -1,15 +1,14 @@
-import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import { aboutPrinciples, personalInfo } from '../../utils/data';
 import './About.css';
 
-const About = () => {
-  const [ref, isVisible] = useIntersectionObserver();
-
-  return (
-    <section id="about" className="about" ref={ref}>
-      <div className={`about__inner${isVisible ? ' about__inner--visible' : ''}`}>
-        <div className="about__content">
-          <p className="section-label">About</p>
+const About = () => (
+  <section id="about" className="about">
+    <div className="about__inner">
+      <div className="about__content">
+        <p className="section-label">
+          <span className="section-label__index" aria-hidden="true">01</span>
+          About
+        </p>
           <h2 className="section-title">
             I build mobile products for teams that need clarity, speed, and reliability.
           </h2>
@@ -24,9 +23,13 @@ const About = () => {
             move faster under pressure.
           </p>
           <p className="about__text">
-            At Novus Altair, I also engineer Optima AI Factory — an agent console where AI
-            assistants work from a project&apos;s own docs, plans, and code, ship changes into
-            isolated sandboxes, and earn a merge through automated QA and human review.
+            At Novus Altair, I also engineer{' '}
+            <a className="about__link" href={personalInfo.optimaUrl} target="_blank" rel="noreferrer">
+              Optima AI Factory
+            </a>{' '}
+            — an agent console where AI assistants work from a project&apos;s own docs, plans, and
+            code, ship changes into isolated sandboxes, and earn a merge through automated QA and
+            human review.
           </p>
           <p className="about__text">
             I work best with product teams that value calm problem solving, strong ownership, and
@@ -81,7 +84,6 @@ const About = () => {
         </div>
       </div>
     </section>
-  );
-};
+);
 
 export default About;

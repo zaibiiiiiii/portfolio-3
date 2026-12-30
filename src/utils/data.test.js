@@ -5,6 +5,18 @@ describe('portfolio content', () => {
     expect(personalInfo.name).toBeTruthy();
     expect(personalInfo.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     expect(personalInfo.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\//);
+    expect(personalInfo.github).toBe('https://github.com/zaibiiiiiii');
+  });
+
+  test('open work section uses the real GitHub account and real repo descriptions', () => {
+    const { openWork } = require('./data');
+
+    expect(openWork.username).toBe('zaibiiiiiii');
+    expect(openWork.profileUrl).toBe('https://github.com/zaibiiiiiii');
+    openWork.repos.forEach((repo) => {
+      expect(repo.url).toMatch(/^https:\/\/github\.com\/zaibiiiiiii\//);
+      expect(repo.description).toBeTruthy();
+    });
   });
 
   test('includes complete experience records and skill groups', () => {
@@ -30,7 +42,7 @@ describe('portfolio content', () => {
     expect(currentRole.achievements.join(' ')).toContain('MCP');
     expect(currentRole.achievements.join(' ')).toContain('automated QA');
     expect(aiSkills.skills).toEqual(
-      expect.arrayContaining(['Python', 'JavaScript', 'Grounded RAG', 'Model Context Protocol (MCP)'])
+      expect.arrayContaining(['Python', 'Grounded RAG', 'Model Context Protocol (MCP)'])
     );
     expect(optima.highlights.join(' ')).toContain('Docker');
     expect(optima.highlights.join(' ').toLowerCase()).toContain('feedback');

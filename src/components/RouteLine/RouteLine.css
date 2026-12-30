@@ -1,0 +1,65 @@
+.route-line {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  z-index: 900;
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .route-line {
+    display: block;
+  }
+}
+
+.route-line__track {
+  position: relative;
+  height: 100%;
+  width: 7px;
+  margin: 0 auto;
+}
+
+.route-line__track::before {
+  content: '';
+  position: absolute;
+  top: 20vh;
+  bottom: 20vh;
+  left: 3px;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.route-line__fill {
+  position: absolute;
+  top: 20vh;
+  bottom: 20vh;
+  left: 3px;
+  width: 1px;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.route-line__checkpoint {
+  position: absolute;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--text-muted);
+  border-radius: 2px;
+  background: var(--bg);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.route-line__checkpoint--visited {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.route-line__checkpoint--active {
+  border-color: var(--accent-ink);
+  background: var(--bg);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent-ink);
+}

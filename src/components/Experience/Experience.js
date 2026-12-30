@@ -1,16 +1,15 @@
-import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import TechBadge from '../TechBadge/TechBadge';
 import { experiences } from '../../utils/data';
 import './Experience.css';
 
-const Experience = () => {
-  const [ref, isVisible] = useIntersectionObserver();
-
-  return (
-    <section id="experience" className="experience" ref={ref}>
-      <div className={`experience__inner${isVisible ? ' experience__inner--visible' : ''}`}>
-        <div className="experience__header">
-          <p className="section-label">Experience</p>
+const Experience = () => (
+  <section id="experience" className="experience">
+    <div className="experience__inner">
+      <div className="experience__header">
+        <p className="section-label">
+          <span className="section-label__index" aria-hidden="true">02</span>
+          Experience
+        </p>
           <h2 className="section-title">Roles that shaped how I build</h2>
           <p className="section-subtitle">
             My recent work has centered on mobile products where reliability, integrations, and
@@ -19,11 +18,10 @@ const Experience = () => {
         </div>
 
         <div className="timeline">
-          {experiences.map((experience, index) => (
+          {experiences.map((experience) => (
             <article
               key={`${experience.company}-${experience.period}`}
               className="timeline__item"
-              style={{ transitionDelay: `${index * 0.08}s` }}
             >
               <div className="timeline__card">
                 <div className="timeline__card-top">
@@ -63,7 +61,6 @@ const Experience = () => {
         </div>
       </div>
     </section>
-  );
-};
+);
 
 export default Experience;

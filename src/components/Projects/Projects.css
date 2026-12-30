@@ -9,15 +9,7 @@
 .projects__inner {
   max-width: 1200px;
   margin: 0 auto;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
   position: relative;
-}
-
-.projects__inner--visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .projects__header {
@@ -70,20 +62,10 @@
   width: 56px;
   height: 56px;
   padding: 9px;
-  border-radius: 14px;
+  border-radius: 12px;
   flex-shrink: 0;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--hairline);
-  transition: var(--transition);
-}
-
-[data-theme='dark'] .app-project__logo-shell {
-  background: #10191c;
-}
-
-.app-project__logo-shell:hover {
-  transform: scale(1.05);
-  border-color: #c9d2d4;
 }
 
 .app-project__logo {
@@ -104,37 +86,28 @@
   display: inline-flex;
   align-items: center;
   min-height: 26px;
-  padding: 0 11px;
-  border-radius: 999px;
+  padding: 0 10px;
+  border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--hairline);
 }
 
 .app-project__category {
   color: var(--accent-ink);
-  background: rgba(14, 112, 134, 0.07);
-  border: 1px solid rgba(14, 112, 134, 0.2);
-}
-
-.app-project__status {
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid #d4dcdd;
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .app-project__name {
   font-family: var(--font-display);
   font-size: clamp(30px, 3.6vw, 42px);
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  font-weight: 500;
   color: var(--ink);
-}
-
-.projects__title-highlight {
-  color: var(--accent);
 }
 
 .app-project__summary {
@@ -170,9 +143,10 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
-  color: var(--accent);
-  background: rgba(14, 112, 134, 0.08);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: var(--bg-soft);
+  border: 1px solid var(--hairline);
 }
 
 .app-project__feature-icon svg {
@@ -233,7 +207,7 @@
 .app-project__sections {
   display: grid;
   gap: 0;
-  border-top: 1px solid #d4dcdd;
+  border-top: 1px solid var(--hairline);
 }
 
 .app-project__section {
@@ -255,11 +229,9 @@
 
 .app-project__section-label {
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -292,53 +264,6 @@
   gap: 7px;
 }
 
-.app-project__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 4px;
-}
-
-.app-project__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 0 22px;
-  border-radius: 11px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: var(--transition);
-}
-
-.app-project__cta--primary {
-  color: #fff;
-  background: var(--ink);
-}
-
-[data-theme='dark'] .app-project__cta--primary {
-  color: #0c1316;
-  background: var(--accent);
-}
-
-.app-project__cta--primary:hover,
-.app-project__cta--primary:focus-visible {
-  background: var(--accent);
-  transform: translateY(-2px);
-}
-
-.app-project__cta--secondary {
-  color: var(--ink);
-  border: 1px solid #d4dcdd;
-  background: transparent;
-}
-
-.app-project__cta--secondary:hover,
-.app-project__cta--secondary:focus-visible {
-  border-color: var(--ink);
-  transform: translateY(-2px);
-}
-
 .app-project__platform-copy {
   font-size: 12.5px;
   line-height: 1.6;
@@ -353,7 +278,6 @@
   align-content: start;
   gap: 16px;
   min-width: 0;
-  perspective: 1200px;
 }
 
 .app-project__workflow {
@@ -364,22 +288,18 @@
   gap: 26px;
   padding: clamp(28px, 4vw, 48px);
   overflow: hidden;
-  border: 1px solid #263b40;
-  border-radius: 26px;
+  border: 1px solid rgba(231, 236, 233, 0.12);
+  border-radius: 20px;
   color: #f4f8f7;
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(23, 160, 142, 0.22), transparent 46%),
-    linear-gradient(145deg, #14262a, #10191c);
-  box-shadow: 0 28px 70px rgba(16, 22, 25, 0.16);
+  background: #0e1518;
+  box-shadow: 0 24px 56px rgba(16, 22, 25, 0.2);
 }
 
 .app-project__workflow-label {
-  color: #76cbbb;
+  color: #8fe3c7;
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .app-project__workflow-list {
@@ -433,34 +353,17 @@
   isolation: isolate;
 }
 
-.app-project__device-stage::before {
-  position: absolute;
-  z-index: -1;
-  width: min(72%, 330px);
-  aspect-ratio: 1;
-  border: 1px solid #d8e0e1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(14, 112, 134, 0.05), transparent 68%);
-  content: '';
-  transform: rotateX(64deg) rotateZ(-13deg);
-}
-
 .app-project__device {
   position: relative;
   width: clamp(210px, 56%, 266px);
   aspect-ratio: 9 / 19.2;
   padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--hairline);
   border-radius: 43px;
-  background:
-    linear-gradient(135deg, #52666a 0%, #1d3034 15%, #0c171a 56%, #64777a 100%);
+  background: var(--surface);
   box-shadow:
-    0 24px 48px rgba(24, 48, 51, 0.17),
-    0 8px 16px rgba(24, 48, 51, 0.1),
-    inset 0 1px 1px rgba(255, 255, 255, 0.56),
-    inset 0 0 0 1px rgba(6, 18, 20, 0.62);
-  transform-style: preserve-3d;
-  will-change: transform;
+    0 16px 32px rgba(24, 48, 51, 0.14),
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .app-project__device::before {
@@ -541,7 +444,7 @@
   position: absolute;
   width: 3px;
   border-radius: 3px 0 0 3px;
-  background: linear-gradient(180deg, #718386, #253538);
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
 }
 
 .app-project__device-button--power {
@@ -554,53 +457,6 @@
   top: 21%;
   left: -4px;
   height: 13%;
-}
-
-.app-project__device-caption {
-  position: relative;
-  bottom: auto;
-  display: flex;
-  width: fit-content;
-  min-height: 32px;
-  max-width: calc(100% - 28px);
-  align-items: center;
-  gap: 8px;
-  padding: 0 13px;
-  margin: 14px auto 0;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 4px 14px rgba(16, 22, 25, 0.06);
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-}
-
-[data-theme='dark'] .app-project__status {
-  background: #10191c;
-}
-
-.app-project__device-caption-dot {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
-}
-
-.app-project__device-caption-separator {
-  width: 1px;
-  height: 13px;
-  flex: 0 0 auto;
-  background: var(--hairline);
-}
-
-.app-project__device-caption > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .app-project__caption {
@@ -617,11 +473,9 @@
   display: inline-block;
   margin: 12px 0 5px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-ink);
 }
 
 .app-project__caption-text {
@@ -646,7 +500,7 @@
   overflow-x: auto;
   padding: 4px 2px 10px;
   scroll-snap-type: x mandatory;
-  scrollbar-color: #c9d2d4 transparent;
+  scrollbar-color: var(--text-muted) transparent;
   scrollbar-width: thin;
   mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
@@ -658,20 +512,20 @@
 
 .app-project__thumbs::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: #c9d2d4;
+  background: var(--text-muted);
 }
 
 .app-project__thumb {
   width: 68px;
   flex: 0 0 68px;
   padding: 5px;
-  border-radius: 11px;
-  background: #fff;
+  border-radius: 10px;
+  background: var(--surface);
   border: 1px solid var(--hairline);
   display: grid;
   gap: 5px;
   scroll-snap-align: start;
-  transition: var(--transition);
+  transition: border-color var(--transition);
 }
 
 [data-theme='dark'] .app-project__thumb {
@@ -680,8 +534,7 @@
 
 .app-project__thumb:hover,
 .app-project__thumb:focus-visible {
-  border-color: #b7c3c5;
-  transform: translateY(-1px);
+  border-color: var(--text-muted);
 }
 
 .app-project__thumb--active {
@@ -699,10 +552,8 @@
 
 .app-project__thumb-label {
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 10.5px;
+  font-weight: 500;
   color: var(--text-secondary);
   text-align: center;
 }
@@ -715,10 +566,8 @@
 .app-project__stores-label {
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .app-project__store-links {
@@ -742,9 +591,7 @@
 
 .app-project__store-link:hover,
 .app-project__store-link:focus-visible {
-  background: #234247;
-  box-shadow: 0 8px 22px rgba(24, 48, 51, 0.18);
-  transform: translateY(-2px);
+  background: #1d3439;
 }
 
 .app-project__store-link svg {
@@ -766,7 +613,7 @@
 
 .app-project__store-link strong {
   font-size: 14.5px;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 /* ─── Other projects ─── */
@@ -818,11 +665,9 @@
   display: inline-block;
   margin-bottom: 8px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .other-project__name {
@@ -986,10 +831,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .app-project__actions {
-    flex-direction: column;
-  }
-
   .app-project__features {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1058,11 +899,5 @@
 
   .app-project__store-link small {
     font-size: 10px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-project__device {
-    will-change: auto;
   }
 }
