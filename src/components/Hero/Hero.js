@@ -69,7 +69,7 @@ const Hero = () => {
           </motion.div>
 
           <p className="hero__screens-caption">
-            Novus Guard — web console · field dashboard
+            Novus Guard — web + field, one system
           </p>
         </div>
       </div>
