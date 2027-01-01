@@ -49,6 +49,14 @@ describe('contact actions', () => {
     }
   });
 
+  const openModal = () => {
+    act(() => {
+      container.querySelector('.contact__magnet').dispatchEvent(
+        new MouseEvent('click', { bubbles: true })
+      );
+    });
+  };
+
   test('builds an email draft with the form details addressed to the portfolio owner', () => {
     const emailUrl = buildContactEmailUrl({
       name: 'Alex Example',
@@ -66,9 +74,21 @@ describe('contact actions', () => {
     );
   });
 
-  test('keeps native required-field and email validation enabled', () => {
-    const form = container.querySelector('.contact__form');
+  test('landing shows the magnetic CTA and quick links, no form until asked', () => {
+    expect(container.querySelector('.contact__magnet')).toBeTruthy();
+    expect(container.querySelectorAll('.contact__quick-link').length).toBe(3);
+    expect(container.querySelector('form.contact__form')).toBeNull();
 
+    openModal();
+
+    expect(container.querySelector('.contact-modal__panel')).toBeTruthy();
+    expect(container.querySelector('form.contact__form')).toBeTruthy();
+  });
+
+  test('keeps native required-field and email validation enabled', () => {
+    openModal();
+
+    const form = container.querySelector('.contact__form');
     expect(form.hasAttribute('novalidate')).toBe(false);
     expect(form.querySelector('[name="name"]').required).toBe(true);
     expect(form.querySelector('[name="email"]').type).toBe('email');
@@ -84,10 +104,14 @@ describe('contact actions', () => {
       value: { writeText },
     });
 
+    openModal();
+
+    const copyButton = [...container.querySelectorAll('.contact-modal__info-item')].find((el) =>
+      el.textContent.includes('Copy email address')
+    );
+
     await act(async () => {
-      container.querySelector('.contact__cta--secondary').dispatchEvent(
-        new MouseEvent('click', { bubbles: true })
-      );
+      copyButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       await Promise.resolve();
     });
 
@@ -104,10 +128,14 @@ describe('contact actions', () => {
       value: { writeText },
     });
 
+    openModal();
+
+    const copyButton = [...container.querySelectorAll('.contact-modal__info-item')].find((el) =>
+      el.textContent.includes('Copy email address')
+    );
+
     await act(async () => {
-      container.querySelector('.contact__cta--secondary').dispatchEvent(
-        new MouseEvent('click', { bubbles: true })
-      );
+      copyButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       await Promise.resolve();
     });
 

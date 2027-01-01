@@ -60,6 +60,71 @@
   background: var(--bg);
 }
 
+/* Clickable head: company · role · period, nothing else. */
+.timeline__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding: 22px 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.timeline__head-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.timeline__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.timeline__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: transform var(--transition), background var(--transition), color var(--transition);
+}
+
+.timeline__item--open .timeline__chevron {
+  transform: rotate(45deg);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.timeline__head:hover .timeline__company,
+.timeline__head:focus-visible .timeline__company {
+  color: var(--accent-ink);
+}
+
+/* Spring-open detail block. */
+.timeline__detail {
+  overflow: hidden;
+  padding-left: 2px;
+}
+
+.timeline__detail > * {
+  margin-bottom: 14px;
+}
+
+.timeline__detail > *:last-child {
+  margin-bottom: 26px;
+}
+
 .timeline__line {
   display: none;
 }

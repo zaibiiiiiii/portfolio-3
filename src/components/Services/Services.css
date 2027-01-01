@@ -86,10 +86,23 @@
   color: var(--ink);
 }
 
+/* The one-liner waits under the surface; hover, focus, or tap
+   (touch devices) brings it up. */
 .service__description {
   font-size: 14.5px;
   line-height: 1.65;
   color: var(--text-secondary);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease), opacity 0.3s var(--ease);
+}
+
+.service:hover .service__description,
+.service:focus-visible .service__description,
+.service:focus-within .service__description {
+  max-height: 120px;
+  opacity: 1;
 }
 
 .services__contact {
