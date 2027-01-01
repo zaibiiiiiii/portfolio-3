@@ -1,4 +1,5 @@
 import { aboutPrinciples, personalInfo } from '../../utils/data';
+import RouteMap from '../Motion/RouteMap';
 import './About.css';
 
 const About = () => (
@@ -81,6 +82,8 @@ const About = () => (
               <span className="about__mini-value">{personalInfo.timezone}</span>
             </div>
           </div>
+
+          <RouteMap />
         </div>
       </div>
     </section>

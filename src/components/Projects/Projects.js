@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import TechBadge from '../TechBadge/TechBadge';
 import useTilt from '../../hooks/useTilt';
+import Lens from '../Motion/Lens';
+import CardStack from '../Motion/CardStack';
 import { projects, webProjects } from '../../utils/data';
 import controlScreen01 from '../Assets/novus-control-screen-01.webp';
 import controlScreen02 from '../Assets/novus-control-screen-02.webp';
@@ -274,18 +276,28 @@ const AppProject = ({ project, index }) => {
       </div>
 
       <div className="app-project__visuals">
-        {images.length > 0 ? (
+        {images.length > 0 && project.imageSet === 'rayan' ? (
+          <CardStack
+            className="app-project__stack"
+            cards={images.map((src, imageIndex) => ({
+              src,
+              alt: `${project.name} app screen: ${project.gallery?.[imageIndex]?.label || 'preview'}`,
+              label: project.gallery?.[imageIndex]?.shortLabel || project.gallery?.[imageIndex]?.label || '',
+            }))}
+          />
+        ) : images.length > 0 ? (
           <>
             <div className="app-project__device-stage">
               <div className="app-project__device" ref={deviceRef} {...deviceTilt}>
                 <span className="app-project__device-button app-project__device-button--power" aria-hidden="true" />
                 <span className="app-project__device-button app-project__device-button--volume" aria-hidden="true" />
                 <div className="app-project__device-screen">
-                  <img
+                  <Lens
                     src={images[activeImage]}
                     alt={`${project.name} app screen: ${activeGallery?.label || 'preview'}`}
-                    className="app-project__image"
-                    loading="lazy"
+                    className="app-project__lens"
+                    lensSize={140}
+                    zoom={2.2}
                   />
                 </div>
               </div>

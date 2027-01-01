@@ -38,8 +38,10 @@ describe('project gallery widget', () => {
   });
 
   test('renders a phone preview and real app store links for published apps', () => {
-    expect(container.querySelectorAll('.app-project__device').length).toBe(3);
-    expect(container.querySelectorAll('.app-project__caption').length).toBe(3);
+    // Control and Pro keep the lens device; Rayan renders a card stack.
+    expect(container.querySelectorAll('.app-project__device').length).toBe(2);
+    expect(container.querySelectorAll('.app-project__caption').length).toBe(2);
+    expect(container.querySelectorAll('.card-stack__card').length).toBeGreaterThanOrEqual(4);
     expect(
       container.querySelector(
         'a[href="https://apps.apple.com/us/app/novus-control/id1464115021"]'
@@ -82,7 +84,7 @@ describe('project gallery widget', () => {
     const galleryProject = [...container.querySelectorAll('.app-project')].find(
       (project) => project.querySelector('.app-project__thumb')
     );
-    const screenshot = galleryProject.querySelector('.app-project__image');
+    const screenshot = galleryProject.querySelector('.app-project__device-screen .lens__image');
     const thumbnail = galleryProject.querySelector(
       'button[aria-label="Show Novus Guard Control Module shortcuts"]'
     );
@@ -100,7 +102,7 @@ describe('project gallery widget', () => {
       thumbnail.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
 
-    expect(galleryProject.querySelector('.app-project__image').alt).toBe(
+    expect(galleryProject.querySelector('.app-project__device-screen .lens__image').alt).toBe(
       'Novus Guard Control app screen: Module shortcuts'
     );
     expect(

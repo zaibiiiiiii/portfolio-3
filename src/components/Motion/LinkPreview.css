@@ -1,0 +1,36 @@
+.link-preview {
+  position: relative;
+  display: block;
+}
+
+.link-preview__card {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  display: grid;
+  width: 240px;
+  padding: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px rgba(16, 22, 25, 0.18);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.link-preview__image {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+}
+
+.link-preview__label {
+  margin-top: 6px;
+  padding: 0 2px 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

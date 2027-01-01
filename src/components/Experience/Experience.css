@@ -15,14 +15,49 @@
 }
 
 .timeline {
+  position: relative;
   display: grid;
+  padding-left: 34px;
+}
+
+/* The route rail: a hairline with a beam that fills as you scroll
+   (Aceternity Timeline pattern, in this palette). */
+.timeline__rail {
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--hairline);
+  border-radius: 2px;
+}
+
+.timeline__beam {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top;
+  border-radius: 2px;
 }
 
 .timeline__item {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid var(--hairline);
   padding: 34px 0;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: -34px;
+  top: 44px;
+  width: 10px;
+  height: 10px;
+  margin-left: 3px;
+  border: 1.5px solid var(--accent);
+  border-radius: 2px;
+  background: var(--bg);
 }
 
 .timeline__line {

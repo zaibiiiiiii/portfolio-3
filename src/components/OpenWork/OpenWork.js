@@ -1,4 +1,5 @@
 import { useTheme } from '../Theme/ThemeContext';
+import LinkPreview from '../Motion/LinkPreview';
 import { openWork } from '../../utils/data';
 import './OpenWork.css';
 
@@ -60,14 +61,16 @@ const OpenWork = () => {
         <ul className="openwork__repos">
           {openWork.repos.map((repo, index) => (
             <li key={repo.name} data-reveal data-reveal-delay={120 + index * 60}>
-              <a className="openwork__repo" href={repo.url} target="_blank" rel="noreferrer">
-                <span className="openwork__repo-name">{repo.name}</span>
-                <span className="openwork__repo-description">{repo.description}</span>
-                <span className="openwork__repo-meta">
-                  {repo.language}
-                  <ExternalIcon />
-                </span>
-              </a>
+              <LinkPreview repo={`${openWork.username}/${repo.name}`} href={repo.url}>
+                <a className="openwork__repo" href={repo.url} target="_blank" rel="noreferrer">
+                  <span className="openwork__repo-name">{repo.name}</span>
+                  <span className="openwork__repo-description">{repo.description}</span>
+                  <span className="openwork__repo-meta">
+                    {repo.language}
+                    <ExternalIcon />
+                  </span>
+                </a>
+              </LinkPreview>
             </li>
           ))}
         </ul>

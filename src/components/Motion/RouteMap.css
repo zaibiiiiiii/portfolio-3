@@ -1,0 +1,66 @@
+.route-map {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.route-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.route-map__dot {
+  fill: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.route-map__arc {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+  animation: route-dash 1.6s linear infinite;
+}
+
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+.route-map__pulse {
+  fill: var(--accent-ink);
+}
+
+.route-map__city {
+  fill: var(--ink);
+}
+
+.route-map__city--home {
+  fill: var(--accent);
+}
+
+.route-map__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--text-muted);
+}
+
+.route-map__label--end {
+  fill: var(--text-secondary);
+}
+
+.route-map__caption {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-map__arc {
+    animation: none;
+  }
+}

@@ -1,15 +1,25 @@
+import { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import TechBadge from '../TechBadge/TechBadge';
 import { experiences } from '../../utils/data';
 import './Experience.css';
 
-const Experience = () => (
-  <section id="experience" className="experience">
-    <div className="experience__inner">
-      <div className="experience__header" data-reveal>
-        <p className="section-label">
-          <span className="section-label__index" aria-hidden="true">02</span>
-          Experience
-        </p>
+const Experience = () => {
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 0.8', 'end 0.5'],
+  });
+  const beamScale = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+
+  return (
+    <section id="experience" className="experience">
+      <div className="experience__inner">
+        <div className="experience__header" data-reveal>
+          <p className="section-label">
+            <span className="section-label__index" aria-hidden="true">02</span>
+            Experience
+          </p>
           <h2 className="section-title">Roles that shaped how I build</h2>
           <p className="section-subtitle">
             My recent work has centered on mobile products where reliability, integrations, and
@@ -17,7 +27,11 @@ const Experience = () => (
           </p>
         </div>
 
-        <div className="timeline">
+        <div className="timeline" ref={timelineRef}>
+          <div className="timeline__rail" aria-hidden="true">
+            <motion.div className="timeline__beam" style={{ scaleY: beamScale }} />
+          </div>
+
           {experiences.map((experience, index) => (
             <article
               key={`${experience.company}-${experience.period}`}
@@ -25,6 +39,7 @@ const Experience = () => (
               data-reveal
               data-reveal-delay={index * 60}
             >
+              <span className="timeline__marker" aria-hidden="true" />
               <div className="timeline__card">
                 <div className="timeline__card-top">
                   <div>
@@ -63,6 +78,7 @@ const Experience = () => (
         </div>
       </div>
     </section>
-);
+  );
+};
 
 export default Experience;
