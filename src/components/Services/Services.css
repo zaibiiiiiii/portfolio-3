@@ -22,6 +22,9 @@
 /* Spotlight card (21st.dev pattern, in this palette):
    the highlight follows the cursor as a quiet teal wash —
    a surface step, never a glow. */
+/* Spotlight card (21st.dev pattern) + Focus Cards (Aceternity):
+   the highlight follows the cursor as a quiet teal wash, and the
+   card you hover takes the room — the others recede. */
 .service {
   --mx: 50%;
   --my: 50%;
@@ -33,7 +36,15 @@
   border: 1px solid var(--hairline);
   border-radius: 14px;
   background: var(--surface);
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), filter 0.3s var(--ease), opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .services__grid:hover .service:not(:hover) {
+    filter: blur(2.5px) saturate(0.75);
+    opacity: 0.72;
+    transform: scale(0.985);
+  }
 }
 
 .service::before {

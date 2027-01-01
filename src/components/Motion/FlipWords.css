@@ -1,0 +1,11 @@
+.flip-words {
+  display: inline-flex;
+  perspective: 600px;
+}
+
+.flip-words__word {
+  display: inline-block;
+  color: var(--accent-ink);
+  transform-origin: center;
+  white-space: nowrap;
+}

@@ -88,7 +88,7 @@
 /* ─── Sidebar: "How I work" as a plain list ─── */
 .about__sidebar {
   display: grid;
-  gap: 40px;
+  gap: 32px;
   padding-top: 10px;
 }
 

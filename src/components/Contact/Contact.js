@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { contactChecklist, contactOptions, personalInfo } from '../../utils/data';
 import './Contact.css';
 
@@ -45,6 +46,7 @@ const Contact = () => {
   const [copyStatus, setCopyStatus] = useState('');
   const [formStatus, setFormStatus] = useState('');
   const [emailDraftUrl, setEmailDraftUrl] = useState('');
+  const [vanishing, setVanishing] = useState(false);
 
   useEffect(() => {
     if (!copyStatus) {
@@ -69,14 +71,25 @@ const Contact = () => {
     }
   };
 
+  // Aceternity's vanish-input flow, adapted for the mailto draft:
+  // the fields blur away while the button walks through its states,
+  // then the form returns, empty and ready.
   const handleSubmit = (event) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const emailUrl = buildContactEmailUrl(Object.fromEntries(formData.entries()));
 
     setEmailDraftUrl(emailUrl);
-    setFormStatus('draft');
-    window.location.href = emailUrl;
+    setFormStatus('sending');
+    setVanishing(true);
+
+    window.setTimeout(() => {
+      setFormStatus('draft');
+      window.location.href = emailUrl;
+      form.reset();
+      window.setTimeout(() => setVanishing(false), 400);
+    }, 650);
   };
 
   return (
@@ -94,6 +107,15 @@ const Contact = () => {
           </p>
 
           <form className="contact__form" onSubmit={handleSubmit}>
+            <motion.div
+              className="contact__fields"
+              animate={
+                vanishing
+                  ? { opacity: 0, scale: 0.96, filter: 'blur(6px)' }
+                  : { opacity: 1, scale: 1, filter: 'blur(0px)' }
+              }
+              transition={{ duration: 0.45, ease: 'easeInOut' }}
+            >
             <div className="contact__form-group">
               <label htmlFor="contact-name" className="contact__form-label">
                 Name
@@ -144,8 +166,27 @@ const Contact = () => {
                 required
               ></textarea>
             </div>
-            <button type="submit" className="contact__form-submit contact__cta contact__cta--primary">
-              Send Message
+            </motion.div>
+
+            <button
+              type="submit"
+              disabled={formStatus === 'sending'}
+              className={`contact__form-submit contact__cta contact__cta--primary${
+                formStatus ? ` contact__form-submit--${formStatus}` : ''
+              }`}
+            >
+              {formStatus === 'sending' && (
+                <>
+                  Opening your email app
+                  <span className="contact__submit-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                </>
+              )}
+              {formStatus === 'draft' && 'Draft ready — check your email'}
+              {!formStatus && 'Send message'}
             </button>
             {formStatus === 'draft' && (
               <p className="contact__form-status" role="status" aria-live="polite">

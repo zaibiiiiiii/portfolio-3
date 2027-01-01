@@ -15,33 +15,49 @@
   margin-bottom: 48px;
 }
 
+/* Bento grid (Aceternity pattern): varied spans give the section
+   rhythm instead of uniform rows. */
 .skills__groups {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(40px, 5vw, 72px);
-}
-
-.skills__groups > .skill-group:last-child {
-  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .skill-group {
-  padding: 26px 0 30px;
-  border-top: 1px solid var(--ink);
-  background: none;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 22px 24px 24px;
+  transition: border-color var(--transition);
 }
 
 .skill-group:hover {
-  transform: none;
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-.skill-group::before {
-  display: none;
+.skill-group--core-stack {
+  grid-column: span 4;
+}
+
+.skill-group--mobile-systems {
+  grid-column: span 2;
+}
+
+.skill-group--ai-systems-and-automation {
+  grid-column: span 3;
+}
+
+.skill-group--backend-and-real-time {
+  grid-column: span 3;
+}
+
+.skill-group--engineering-workflow-and-delivery {
+  grid-column: 1 / -1;
 }
 
 .skill-group__title {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -49,10 +65,10 @@
 }
 
 .skill-group__description {
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 13.5px;
+  line-height: 1.6;
   color: var(--text-muted);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .skill-group__items {
@@ -61,9 +77,33 @@
   gap: 8px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .skills__groups {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-group--core-stack,
+  .skill-group--engineering-workflow-and-delivery {
+    grid-column: 1 / -1;
+  }
+
+  .skill-group--ai-systems-and-automation,
+  .skill-group--backend-and-real-time {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .skills__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill-group--core-stack,
+  .skill-group--mobile-systems,
+  .skill-group--ai-systems-and-automation,
+  .skill-group--backend-and-real-time,
+  .skill-group--engineering-workflow-and-delivery {
+    grid-column: 1 / -1;
   }
 }
 

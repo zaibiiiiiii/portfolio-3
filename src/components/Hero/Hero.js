@@ -1,15 +1,19 @@
 import { Fragment } from 'react';
+import { motion } from 'framer-motion';
 import { heroStats, personalInfo } from '../../utils/data';
-import useTilt from '../../hooks/useTilt';
+import Tilt3D from '../Motion/Tilt3D';
+import FlipWords from '../Motion/FlipWords';
 import DotsField from '../Motion/DotsField';
 import CountUp from '../Motion/CountUp';
 import controlDashboard from '../Assets/novus-control-screen-05.webp';
 import proReporting from '../Assets/novus-pro-reporting.webp';
 import './Hero.css';
 
+const stackWords = ['Flutter', 'React Native', 'offline sync', 'NFC + QR', 'BLE IPS', 'Socket.IO'];
+
 const Hero = () => {
-  const [frontRef, frontTilt] = useTilt(3.5);
-  const [backRef, backTilt] = useTilt(2.5);
+  const frontTilt = Tilt3D({ maxDeg: 8 });
+  const backTilt = Tilt3D({ maxDeg: 5 });
   const words = personalInfo.headline.split(' ');
 
   const statValue = (stat, index) => {
@@ -33,6 +37,10 @@ const Hero = () => {
         <div className="hero__content">
           <p className="hero__meta">
             {personalInfo.currentRole} · {personalInfo.location}
+          </p>
+
+          <p className="hero__stackline">
+            Shipping with <FlipWords words={stackWords} />
           </p>
 
           <h1 className="hero__headline" aria-label={personalInfo.headline}>
@@ -83,14 +91,18 @@ const Hero = () => {
         <div className="hero__screens" aria-hidden="false">
           <div className="hero__stage">
             <div className="hero__screen-slot hero__screen-slot--back">
-              <figure className="hero__screen" ref={backRef} {...backTilt}>
-                <img src={proReporting} alt="Novus Guard Pro — live reporting and response dashboard" />
-              </figure>
+              <motion.figure className="hero__screen" {...backTilt.handlers} style={backTilt.style}>
+                <div className="hero__screen-depth">
+                  <img src={proReporting} alt="Novus Guard Pro — live reporting and response dashboard" />
+                </div>
+              </motion.figure>
             </div>
             <div className="hero__screen-slot hero__screen-slot--front">
-              <figure className="hero__screen" ref={frontRef} {...frontTilt}>
-                <img src={controlDashboard} alt="Novus Guard Control — operations dashboard" />
-              </figure>
+              <motion.figure className="hero__screen" {...frontTilt.handlers} style={frontTilt.style}>
+                <div className="hero__screen-depth">
+                  <img src={controlDashboard} alt="Novus Guard Control — operations dashboard" />
+                </div>
+              </motion.figure>
             </div>
           </div>
 
