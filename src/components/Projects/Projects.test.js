@@ -17,18 +17,30 @@ window.matchMedia = window.matchMedia || (() => ({
   removeEventListener() {},
 }));
 
-describe('project gallery widget', () => {
+describe('projects gallery', () => {
   let container;
   let root;
 
-  beforeEach(() => {
+  const render = () => {
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
     act(() => {
       root.render(<Projects />);
     });
-  });
+  };
+
+  const openCase = (name) => {
+    let card;
+    act(() => {
+      card = [...container.querySelectorAll('.case-card')].find((el) =>
+        el.textContent.includes(name)
+      );
+      card.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+  };
+
+  beforeEach(render);
 
   afterEach(() => {
     act(() => {
@@ -37,106 +49,96 @@ describe('project gallery widget', () => {
     container.remove();
   });
 
-  test('renders a phone preview and real app store links for published apps', () => {
-    // Control and Pro keep the lens device; Rayan renders a card stack.
-    expect(container.querySelectorAll('.app-project__device').length).toBe(2);
-    expect(container.querySelectorAll('.app-project__caption').length).toBe(2);
-    expect(container.querySelectorAll('.card-stack__card').length).toBeGreaterThanOrEqual(4);
-    expect(
-      container.querySelector(
-        'a[href="https://apps.apple.com/us/app/novus-control/id1464115021"]'
-      )
-    ).toBeTruthy();
-    expect(
-      container.querySelector(
-        'a[href="https://play.google.com/store/apps/details?id=com.novusguard&hl=en"]'
-      )
-    ).toBeTruthy();
-    expect(
-      container.querySelectorAll('.app-project__stores').length
-    ).toBe(2);
-  });
-
-  test('highlights distinctive app capabilities and keeps deeper implementation notes expandable', () => {
-    expect(container.querySelectorAll('.app-project__feature').length).toBe(13);
-    expect(container.textContent).toContain('Checkpoint verification without geofencing');
-    expect(container.textContent).toContain('Indoor positioning and 3D routes');
-    expect(container.textContent).toContain('Wearable safety integrations');
-    expect(container.textContent).toContain('Site cameras without GPS');
-    expect(container.querySelectorAll('.app-project__details').length).toBe(4);
-    expect(container.querySelector('.app-project__details').open).toBe(false);
-  });
-
-  test('features Optima AI Factory with a grounded, reviewable delivery workflow', () => {
+  test('renders four sliding case cards with names and tags only', () => {
+    const cards = container.querySelectorAll('.case-card');
+    expect(cards.length).toBe(8); // two marquee clones of four cases
+    expect(container.querySelectorAll('.case-card__name').length).toBe(8);
+    expect(container.textContent).toContain('Novus Guard Control');
+    expect(container.textContent).toContain('Novus Guard Pro');
+    expect(container.textContent).toContain('Rayan Driving Instructor');
     expect(container.textContent).toContain('Optima AI Factory');
-    expect(container.querySelectorAll('.app-project').length).toBe(4);
-    expect(container.querySelectorAll('.app-project__name')[0].textContent).toBe('Optima AI Factory');
-    expect(container.querySelector('.app-project__workflow')).toBeTruthy();
-    expect(container.textContent).toContain('Repository-grounded agents');
-    expect(container.textContent).toContain('GLiNER helps match a task');
-    expect(container.textContent).toContain('Optima and subagents over MCP');
-    expect(container.textContent).toContain('Verify, review, and learn');
-    expect(container.textContent).toContain('Repository-grounded agents');
-    expect(container.textContent.toLowerCase()).toContain('isolated docker sandboxes');
+    // Landing shows no paragraph case copy
+    expect(container.querySelector('.case-modal')).toBeNull();
   });
 
-  test('changes the featured screenshot when a thumbnail is selected', () => {
-    const galleryProject = [...container.querySelectorAll('.app-project')].find(
-      (project) => project.querySelector('.app-project__thumb')
-    );
-    const screenshot = galleryProject.querySelector('.app-project__device-screen .lens__image');
-    const thumbnail = galleryProject.querySelector(
+  test('clicking a case card opens the full case study in a modal', () => {
+    openCase('Novus Guard Control');
+
+    expect(container.querySelector('.case-modal')).toBeTruthy();
+    expect(container.querySelector('.case-modal__name').textContent).toBe('Novus Guard Control');
+    expect(
+      container.querySelector('a[href="https://apps.apple.com/us/app/novus-control/id1464115021"]')
+    ).toBeTruthy();
+    expect(
+      container.querySelector('a[href="https://play.google.com/store/apps/details?id=com.novus.novuscontrol&hl=en"]')
+    ).toBeTruthy();
+    expect(container.querySelectorAll('.case-modal__feature').length).toBe(3);
+    expect(container.querySelector('.case-modal__lens')).toBeTruthy();
+  });
+
+  test('Optima opens with its workflow instead of a gallery', () => {
+    openCase('Optima AI Factory');
+
+    expect(container.querySelector('.case-modal__name').textContent).toBe('Optima AI Factory');
+    expect(container.querySelectorAll('.case-modal__workflow-step').length).toBe(5);
+    expect(container.querySelector('.case-modal__lens')).toBeNull();
+    expect(container.textContent).toContain('Verify, review, and learn');
+  });
+
+  test('the gallery inside the modal swaps screens when a thumbnail is selected', () => {
+    openCase('Novus Guard Control');
+
+    const lensImage = () =>
+      container.querySelector('.case-modal__device .lens__image');
+    expect(lensImage().alt).toBe('Novus Guard Control app screen: Secure sign-in');
+    expect(container.querySelectorAll('.case-modal__thumb').length).toBe(17);
+
+    const thumb = container.querySelector(
       'button[aria-label="Show Novus Guard Control Module shortcuts"]'
     );
-
-    expect(screenshot.alt).toBe(
-      'Novus Guard Control app screen: Secure sign-in'
-    );
-    expect(galleryProject.querySelectorAll('.app-project__thumb').length).toBe(17);
-    expect(thumbnail.getAttribute('aria-pressed')).toBe('false');
-    expect(thumbnail.getAttribute('aria-label')).toBe(
-      'Show Novus Guard Control Module shortcuts'
-    );
-
     act(() => {
-      thumbnail.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      thumb.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
 
-    expect(galleryProject.querySelector('.app-project__device-screen .lens__image').alt).toBe(
-      'Novus Guard Control app screen: Module shortcuts'
-    );
-    expect(
-      galleryProject.querySelector(
-        'button[aria-label="Show Novus Guard Control Module shortcuts"]'
-      ).getAttribute('aria-pressed')
-    ).toBe('true');
+    expect(lensImage().alt).toBe('Novus Guard Control app screen: Module shortcuts');
   });
 
-  test('shows code-backed patrol and control-room capabilities', () => {
-    expect(container.textContent).toContain('floor plans');
-    expect(container.textContent).toContain('remaining route');
-    expect(container.textContent).toContain('nearest waypoint');
-    expect(container.textContent).toContain('room, door, and stair detection');
-    expect(container.textContent).toContain('3D previews');
-    expect(container.textContent).toContain('RSSI-based WKNN');
-    expect(container.textContent).toContain('J-Style 2208A/V1S');
-    expect(container.textContent).toContain('Eview 4G pendants');
-    expect(container.textContent).toContain('IP cameras and NVRs');
-    expect(container.textContent).toContain('without needing GPS');
-    expect(container.textContent).toContain('release-dependent');
-  });
-
-  test('renders the added public projects and their source links', () => {
+  test('chips open the remaining products and link out to web work', () => {
+    expect(container.textContent).toContain('LDS E-Invoicing System');
     expect(container.textContent).toContain('Foods Spot');
     expect(container.textContent).toContain('Al-Madina');
-    expect(
-      container.querySelector('a[href="https://github.com/zaibiiiiiii/FoodsSpot"]')
-    ).toBeTruthy();
+
+    act(() => {
+      const chip = [...container.querySelectorAll('button.projects__chip')].find((el) =>
+        el.textContent.includes('LDS')
+      );
+      chip.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+
+    expect(container.querySelector('.case-modal__name').textContent).toBe('LDS E-Invoicing System');
     expect(
       container.querySelector('a[href="https://github.com/zaibiiiiiii/LDS-"]')
     ).toBeTruthy();
+
+    act(() => {
+      container.querySelector('.case-modal__close').dispatchEvent(
+        new MouseEvent('click', { bubbles: true })
+      );
+    });
+
+    act(() => {
+      const chip = [...container.querySelectorAll('button.projects__chip')].find((el) =>
+        el.textContent.includes('Foods Spot')
+      );
+      chip.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+
     expect(
-      container.querySelector('a[href="https://github.com/zaibiiiiiii/Al-Madina"]')
+      container.querySelector('a[href="https://github.com/zaibiiiiiii/FoodsSpot"]')
+    ).toBeTruthy();
+
+    expect(
+      container.querySelector('a[href="https://dsi-hospital.vercel.app/"]')
     ).toBeTruthy();
   });
 });

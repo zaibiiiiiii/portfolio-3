@@ -1,33 +1,26 @@
 import { Fragment } from 'react';
-import { motion } from 'framer-motion';
-import { heroStats, personalInfo } from '../../utils/data';
+import { motion, useReducedMotion } from 'framer-motion';
+import { personalInfo } from '../../utils/data';
 import Tilt3D from '../Motion/Tilt3D';
-import FlipWords from '../Motion/FlipWords';
 import DotsField from '../Motion/DotsField';
-import CountUp from '../Motion/CountUp';
+import MacFrame from '../Motion/MacFrame';
+import novusSite from '../Assets/novus-site-landing.jpg';
 import controlDashboard from '../Assets/novus-control-screen-05.webp';
-import proReporting from '../Assets/novus-pro-reporting.webp';
 import './Hero.css';
 
-const stackWords = ['Flutter', 'React Native', 'offline sync', 'NFC + QR', 'BLE IPS', 'Socket.IO'];
-
 const Hero = () => {
-  const frontTilt = Tilt3D({ maxDeg: 8 });
-  const backTilt = Tilt3D({ maxDeg: 5 });
+  const tilt = Tilt3D({ maxDeg: 4 });
+  const reduceMotion = useReducedMotion();
   const words = personalInfo.headline.split(' ');
 
-  const statValue = (stat, index) => {
-    const numeric = stat.value.match(/^(\d+)\+?$/);
-    if (!numeric) {
-      return stat.value;
-    }
-    return (
-      <>
-        <CountUp value={Number(numeric[1])} duration={1000 + index * 200} />
-        {stat.value.includes('+') ? '+' : ''}
-      </>
-    );
-  };
+  const entrance = (delay, extra = {}) =>
+    reduceMotion
+      ? { style: extra.rest }
+      : {
+          initial: { opacity: 0, y: 28, ...(extra.from || {}) },
+          animate: { opacity: 1, y: 0, ...(extra.to || {}) },
+          transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
+        };
 
   return (
     <section id="hero" className="hero">
@@ -37,10 +30,6 @@ const Hero = () => {
         <div className="hero__content">
           <p className="hero__meta">
             {personalInfo.currentRole} · {personalInfo.location}
-          </p>
-
-          <p className="hero__stackline">
-            Shipping with <FlipWords words={stackWords} />
           </p>
 
           <h1 className="hero__headline" aria-label={personalInfo.headline}>
@@ -54,61 +43,33 @@ const Hero = () => {
             ))}
           </h1>
 
-          <p className="hero__description">{personalInfo.summary}</p>
-
-          <p className="hero__optima">
-            Also behind{' '}
-            <a href={personalInfo.optimaUrl} target="_blank" rel="noreferrer">
-              Optima AI Factory
-            </a>{' '}
-            — agent engineering grounded in repository knowledge.
-          </p>
-
           <div className="hero__actions">
             <a href="#projects" className="hero__btn hero__btn--primary">
               See the work
             </a>
-            <a href={personalInfo.cvUrl} className="hero__btn hero__btn--secondary" download>
-              Download CV
-            </a>
           </div>
-
-          <p className="hero__availability">
-            <span className="hero__availability-dot" aria-hidden="true" />
-            {personalInfo.availability}
-          </p>
-
-          <dl className="hero__stats">
-            {heroStats.map((stat, index) => (
-              <div key={stat.label} className="hero__stat">
-                <dd className="hero__stat-value">{statValue(stat, index)}</dd>
-                <dt className="hero__stat-label">{stat.label}</dt>
-              </div>
-            ))}
-          </dl>
         </div>
 
-        <div className="hero__screens" aria-hidden="false">
-          <div className="hero__stage">
-            <div className="hero__screen-slot hero__screen-slot--back">
-              <motion.figure className="hero__screen" {...backTilt.handlers} style={backTilt.style}>
-                <div className="hero__screen-depth">
-                  <img src={proReporting} alt="Novus Guard Pro — live reporting and response dashboard" />
-                </div>
-              </motion.figure>
-            </div>
-            <div className="hero__screen-slot hero__screen-slot--front">
-              <motion.figure className="hero__screen" {...frontTilt.handlers} style={frontTilt.style}>
-                <div className="hero__screen-depth">
-                  <img src={controlDashboard} alt="Novus Guard Control — operations dashboard" />
-                </div>
-              </motion.figure>
-            </div>
-          </div>
+        <div className="hero__stage" {...tilt.handlers} style={tilt.style}>
+          <motion.div className="hero__mac" {...entrance(0.15)}>
+            <MacFrame image={novusSite} alt="Novus Guard — operational security website" />
+          </motion.div>
+
+          <motion.div
+            className="hero__phone"
+            {...entrance(0.3, { from: { rotate: 14 }, to: { rotate: 4 }, rest: { rotate: '4deg' } })}
+          >
+            <figure className="hero__screen">
+              <img
+                src={controlDashboard}
+                alt="Novus Guard Control — operations dashboard"
+                loading="lazy"
+              />
+            </figure>
+          </motion.div>
 
           <p className="hero__screens-caption">
-            <span>Novus Guard Pro — live reporting</span>
-            <span>Novus Guard Control — operations dashboard</span>
+            Novus Guard — web + field, one system
           </p>
         </div>
       </div>

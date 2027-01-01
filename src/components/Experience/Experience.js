@@ -1,11 +1,12 @@
-import { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import TechBadge from '../TechBadge/TechBadge';
 import { experiences } from '../../utils/data';
 import './Experience.css';
 
 const Experience = () => {
   const timelineRef = useRef(null);
+  const [openIndex, setOpenIndex] = useState(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
     offset: ['start 0.8', 'end 0.5'],
@@ -21,10 +22,6 @@ const Experience = () => {
             Experience
           </p>
           <h2 className="section-title">Roles that shaped how I build</h2>
-          <p className="section-subtitle">
-            My recent work has centered on mobile products where reliability, integrations, and
-            operator confidence matter just as much as the UI.
-          </p>
         </div>
 
         <div className="timeline" ref={timelineRef}>
@@ -32,22 +29,29 @@ const Experience = () => {
             <motion.div className="timeline__beam" style={{ scaleY: beamScale }} />
           </div>
 
-          {experiences.map((experience, index) => (
-            <article
-              key={`${experience.company}-${experience.period}`}
-              className="timeline__item"
-              data-reveal
-              data-reveal-delay={index * 60}
-            >
-              <span className="timeline__marker" aria-hidden="true" />
-              <div className="timeline__card">
-                <div className="timeline__card-top">
-                  <div>
+          {experiences.map((experience, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <article
+                key={`${experience.company}-${experience.period}`}
+                className={`timeline__item${isOpen ? ' timeline__item--open' : ''}`}
+                data-reveal
+                data-reveal-delay={index * 60}
+              >
+                <span className="timeline__marker" aria-hidden="true" />
+
+                <button
+                  type="button"
+                  className="timeline__head"
+                  aria-expanded={isOpen}
+                  aria-controls={`timeline-detail-${index}`}
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                >
+                  <span className="timeline__head-copy">
                     <h3 className="timeline__company">{experience.company}</h3>
                     <p className="timeline__role">{experience.role}</p>
-                  </div>
-
-                  <div className="timeline__meta">
+                  </span>
+                  <span className="timeline__meta">
                     <span className="timeline__period">{experience.period}</span>
                     <span
                       className={`timeline__type timeline__type--${
@@ -56,25 +60,39 @@ const Experience = () => {
                     >
                       {experience.type}
                     </span>
-                  </div>
-                </div>
+                    <span className="timeline__chevron" aria-hidden="true">+</span>
+                  </span>
+                </button>
 
-                <p className="timeline__summary">{experience.summary}</p>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`timeline-detail-${index}`}
+                      className="timeline__detail"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <p className="timeline__summary">{experience.summary}</p>
 
-                <ul className="timeline__achievements">
-                  {experience.achievements.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                      <ul className="timeline__achievements">
+                        {experience.achievements.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
 
-                <div className="timeline__tags">
-                  {experience.tags.map((tag) => (
-                    <TechBadge key={tag} label={tag} variant="tag" />
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
+                      <div className="timeline__tags">
+                        {experience.tags.map((tag) => (
+                          <TechBadge key={tag} label={tag} variant="tag" />
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -146,6 +146,7 @@ export const projects = [
     id: 1,
     name: 'Novus Guard Control',
     featuredOrder: 2,
+    cardTag: 'Security operations',
     category: 'Security Operations Platform',
     status: 'Private client product',
     summary:
@@ -280,6 +281,7 @@ export const projects = [
     id: 2,
     name: 'Novus Guard Pro',
     featuredOrder: 3,
+    cardTag: 'Field patrols',
     category: 'Field Officer App',
     status: 'Private client product',
     summary:
@@ -344,6 +346,7 @@ export const projects = [
     id: 3,
     name: 'Rayan Driving Instructor',
     featuredOrder: 4,
+    cardTag: 'Consumer app',
     category: 'Consumer Service App',
     status: 'Featured portfolio project',
     summary:
@@ -429,6 +432,7 @@ export const projects = [
     id: 6,
     name: 'Optima AI Factory',
     featuredOrder: 1,
+    cardTag: 'AI engineering harness',
     category: 'Self-improving AI Engineering Harness',
     status: 'Internal platform · MCP-connected',
     summary:
@@ -623,23 +627,3 @@ export const openWork = {
   ],
 };
 
-export const contactOptions = [
-  {
-    title: 'Full-time product roles',
-    description: 'For teams that need a mobile engineer who can ship reliably inside real product constraints.',
-  },
-  {
-    title: 'Freelance feature delivery',
-    description: 'For companies that need help on a focused mobile workflow, integration, or app polish sprint.',
-  },
-  {
-    title: 'Product and UX feedback',
-    description: 'For founders or teams who want a second set of eyes on mobile flows, architecture, or usability.',
-  },
-];
-
-export const contactChecklist = [
-  'What you are building or improving',
-  'Who the users are and what makes the workflow complex',
-  'Your timeline, team setup, and preferred way of working',
-];

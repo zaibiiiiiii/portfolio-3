@@ -34,7 +34,6 @@ const Skills = () => (
             data-reveal-delay={index * 50}
           >
             <h3 className="skill-group__title">{group.title}</h3>
-            <p className="skill-group__description">{group.description}</p>
 
             <div className="skill-group__items">
               {group.skills.map((skill) => (

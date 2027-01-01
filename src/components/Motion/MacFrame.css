@@ -1,0 +1,57 @@
+.mac {
+  width: 100%;
+  margin: 0;
+}
+
+.mac__lid {
+  position: relative;
+  padding: 10px 10px 8px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: 0 16px 32px rgba(16, 22, 25, 0.12);
+}
+
+.mac__camera {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.mac__screen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 5px;
+  background: var(--bg-soft);
+}
+
+.mac__base {
+  position: relative;
+  width: 112%;
+  height: 13px;
+  margin-left: -6%;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-top: none;
+  border-radius: 2px 2px 16px 16px;
+  box-shadow: 0 10px 22px rgba(16, 22, 25, 0.1);
+}
+
+.mac__notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 18%;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
