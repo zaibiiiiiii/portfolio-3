@@ -1,5 +1,5 @@
 import { heroStats, personalInfo } from '../../utils/data';
-import RouteMap from '../Motion/RouteMap';
+import LiveApps from './LiveApps';
 import CountUp from '../Motion/CountUp';
 import { aboutPrinciples } from '../../utils/data';
 import './About.css';
@@ -63,7 +63,7 @@ const About = () => (
           ))}
         </div>
 
-        <RouteMap />
+        <LiveApps />
       </div>
     </div>
   </section>

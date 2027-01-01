@@ -6,12 +6,25 @@ import './Experience.css';
 
 const Experience = () => {
   const timelineRef = useRef(null);
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openRows, setOpenRows] = useState(() => new Set());
   const { scrollYProgress } = useScroll({
     target: timelineRef,
     offset: ['start 0.8', 'end 0.5'],
   });
   const beamScale = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+
+  // Rows open independently — opening one never collapses another.
+  const toggleRow = (index) => {
+    setOpenRows((previous) => {
+      const next = new Set(previous);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
+      return next;
+    });
+  };
 
   return (
     <section id="experience" className="experience">
@@ -30,7 +43,7 @@ const Experience = () => {
           </div>
 
           {experiences.map((experience, index) => {
-            const isOpen = openIndex === index;
+            const isOpen = openRows.has(index);
             return (
               <article
                 key={`${experience.company}-${experience.period}`}
@@ -45,7 +58,7 @@ const Experience = () => {
                   className="timeline__head"
                   aria-expanded={isOpen}
                   aria-controls={`timeline-detail-${index}`}
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  onClick={() => toggleRow(index)}
                 >
                   <span className="timeline__head-copy">
                     <h3 className="timeline__company">{experience.company}</h3>
