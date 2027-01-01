@@ -177,13 +177,6 @@
   border-left: 1px solid var(--hairline);
 }
 
-.hero__stat-label {
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
 .hero__stat-value {
   font-family: var(--font-display);
   font-size: 24px;
@@ -192,6 +185,13 @@
   line-height: 1.1;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+
+.hero__stat-label {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 /* ───────────────────────────────────────────

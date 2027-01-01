@@ -81,8 +81,8 @@ const Hero = () => {
           <dl className="hero__stats">
             {heroStats.map((stat, index) => (
               <div key={stat.label} className="hero__stat">
-                <dt className="hero__stat-label">{stat.label}</dt>
                 <dd className="hero__stat-value">{statValue(stat, index)}</dd>
+                <dt className="hero__stat-label">{stat.label}</dt>
               </div>
             ))}
           </dl>

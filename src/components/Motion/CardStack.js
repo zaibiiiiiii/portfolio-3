@@ -48,10 +48,10 @@ const CardStack = ({ cards, interval = 3600, className = '' }) => {
               initial={{ scale: 0.9, y: -14, opacity: 0 }}
               animate={{
                 scale: 1 - depth * 0.045,
-                y: depth * 10,
-                x: depth % 2 === 0 ? depth * 4 : depth * -4,
+                y: depth * 12,
+                x: depth % 2 === 0 ? depth * 9 : depth * -9,
                 rotate: depth === 0 ? 0 : depth % 2 === 0 ? 2.5 : -2.5,
-                opacity: depth < 3 ? 1 : 0.35,
+                opacity: depth < 3 ? 1 : 0.55,
               }}
               exit={{ scale: 0.86, y: 26, opacity: 0, rotate: -6 }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}

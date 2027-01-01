@@ -80,7 +80,7 @@ const RouteMap = () => {
         <rect x="196" y="39" width="8" height="8" rx="2" className="route-map__city" />
         <rect x="270" y="68" width="8" height="8" rx="2" className="route-map__city route-map__city--home" />
 
-        <text x="206" y="36" className="route-map__label">London · UTC+0</text>
+        <text x="190" y="46" textAnchor="end" className="route-map__label">London · UTC+0</text>
         <text x="188" y="92" className="route-map__label route-map__label--end" textAnchor="end">
           Karachi · UTC+5
         </text>

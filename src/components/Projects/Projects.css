@@ -394,14 +394,16 @@
   height: 100%;
 }
 
+/* cover on both layers keeps the cursor->disc mapping exact —
+   contain would letterbox and offset the magnification. */
 .app-project__lens .lens__image {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   background: var(--bg-soft);
 }
 
 .app-project__lens .lens__magnified {
-  object-fit: contain;
+  object-fit: cover;
   background: var(--bg-soft);
 }
 
